@@ -1,0 +1,890 @@
+{
+  "generated_at": "2026-12-03T20:35:29Z",
+  "provenance": {
+    "DefaultGODEBUG": "randseednop=0",
+    "github_run": "https://github.com/box-bit/gorse/actions/runs/47197336702",
+    "github_sha": "b7c6c8c899c75f5174d63464816b748006d513e0",
+    "go": "go1.26.11",
+    "goarch": "amd64",
+    "goos": "linux",
+    "jobs": 4,
+    "module": "github.com/gorse-io/gorse",
+    "num_cpu": 4,
+    "vcs.modified": "false",
+    "vcs.revision": "b7c6c8c899c75f5174d63464816b748006d513e0",
+    "vcs.time": "2026-12-03T20:34:06Z"
+  },
+  "dataset": {
+    "name": "frappe (Gorse built-in, libFM format)",
+    "sha256": {
+      "test.libfm": "a2ebaef3a9af8e55f8bb0d08bc4923965e42e43760ebd7635ac2f8c5db99e097",
+      "train.libfm": "53c40e234c98754d8de72b2cb8136b46961452efc28be4731a2a52cc0050f6f8"
+    },
+    "train_rows": 202027,
+    "train_pos": 67604,
+    "train_neg": 134423,
+    "test_rows": 28860,
+    "test_pos": 9536,
+    "test_neg": 19324,
+    "features": 5382,
+    "train_users": 954,
+    "train_items": 4082,
+    "test_users": 811,
+    "test_items": 4054,
+    "test_users_not_in_train": 3,
+    "test_items_not_in_train": 0,
+    "test_rows_identical_to_a_train_row": 0,
+    "train_user_app_pairs_with_positive_rows": 15714,
+    "train_user_app_pairs_with_negative_rows": 134423,
+    "train_user_app_pairs_with_both_labels": 0,
+    "test_positives_pair_positive_in_train": 8344,
+    "test_positives_pair_not_in_train": 1192,
+    "test_negatives_pair_in_train": 0
+  },
+  "protocol": {
+    "baseline_n_factors": 16,
+    "configs_n_factors": [
+      16,
+      32
+    ],
+    "denominator": "28860 test rows: 9536 positive x 19324 negative = 184273664 pairs",
+    "early_stopping": "off (FitConfig.Patience = 0)",
+    "epochs": 50,
+    "jobs": 4,
+    "model": "ctr.NewAFM (factorization machine), Gorse defaults except NFactors",
+    "primary_metric": "AUC over all test rows (n_pos x n_neg pairs)",
+    "seeds": "0..4",
+    "threshold": "logit \u003e 0 (probability \u003e 0.5), as in ctr.Precision/Recall/Accuracy"
+  },
+  "baselines_without_ml": [
+    {
+      "name": "random scores",
+      "auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 8,
+        "auc": 0.5008879673657545,
+        "auc_strict": 0.5008879456589087
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 8,
+            "auc": 0.4998029080425575,
+            "auc_strict": 0.4998028832347338
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.5084833826281329,
+            "auc_strict": 0.5084833826281329
+          }
+        }
+      ]
+    },
+    {
+      "name": "pair lookup (used this app before?)",
+      "auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 23034208,
+        "auc": 0.9375,
+        "auc_strict": 0.875
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 1,
+            "auc_strict": 1
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 23034208,
+            "auc": 0.5,
+            "auc_strict": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "app popularity",
+      "auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 2477125,
+        "auc": 0.9257915526116635,
+        "auc_strict": 0.9190702313272503
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 1658897,
+            "auc": 0.9492936921097029,
+            "auc_strict": 0.9441494890679859
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 818228,
+            "auc": 0.7612765761253871,
+            "auc_strict": 0.743515427142101
+          }
+        }
+      ]
+    },
+    {
+      "name": "pair lookup, then app popularity",
+      "auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 818228,
+        "auc": 0.9701595720156734,
+        "auc_strict": 0.9679394283927626
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 1,
+            "auc_strict": 1
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 818228,
+            "auc": 0.7612765761253871,
+            "auc_strict": 0.743515427142101
+          }
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "config": "baseline (Gorse default)",
+      "n_factors": 16,
+      "seed": 0,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 16
+      },
+      "train_seconds": 46.262461472,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.90741605,
+        "Recall": 0.81606543,
+        "Accuracy": 0.9117117,
+        "AUC": 0.9539631
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 2,
+        "auc": 0.9539566706613052,
+        "auc_strict": 0.9539566652345937
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7782,
+        "fp": 794,
+        "tn": 18530,
+        "fn": 1754,
+        "zero_neg": 0,
+        "precision": 0.9074160447761194,
+        "recall": 0.8160654362416108,
+        "accuracy": 0.9117117117117117
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 47,
+        "auc": 0.9708046506866894,
+        "auc_strict": 0.9708046481007289
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 2,
+            "auc": 0.9693196558539617,
+            "auc_strict": 0.9693196496520058
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.8464157743127092,
+            "auc_strict": 0.8464157743127092
+          }
+        }
+      ]
+    },
+    {
+      "config": "baseline (Gorse default)",
+      "n_factors": 16,
+      "seed": 1,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 16
+      },
+      "train_seconds": 46.003250673,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.9132053,
+        "Recall": 0.82309145,
+        "Accuracy": 0.91569644,
+        "AUC": 0.9562112
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 0,
+        "auc": 0.9562282649353518,
+        "auc_strict": 0.9562282649353518
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7849,
+        "fp": 746,
+        "tn": 18578,
+        "fn": 1687,
+        "zero_neg": 0,
+        "precision": 0.9132053519488075,
+        "recall": 0.8230914429530202,
+        "accuracy": 0.9156964656964657
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 45,
+        "auc": 0.9735588886519494,
+        "auc_strict": 0.9735588861760297
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.9715993398042723,
+            "auc_strict": 0.9715993398042723
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.8486307408529089,
+            "auc_strict": 0.8486307408529089
+          }
+        }
+      ]
+    },
+    {
+      "config": "baseline (Gorse default)",
+      "n_factors": 16,
+      "seed": 2,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 16
+      },
+      "train_seconds": 46.148153988,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.91049457,
+        "Recall": 0.82246226,
+        "Accuracy": 0.9146223,
+        "AUC": 0.95579237
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 0,
+        "auc": 0.9557975414218713,
+        "auc_strict": 0.9557975414218713
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7843,
+        "fp": 771,
+        "tn": 18553,
+        "fn": 1693,
+        "zero_neg": 0,
+        "precision": 0.9104945437659624,
+        "recall": 0.8224622483221476,
+        "accuracy": 0.9146223146223146
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 41,
+        "auc": 0.9731795609298164,
+        "auc_strict": 0.9731795586739785
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.9711137886746529,
+            "auc_strict": 0.9711137886746529
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.8485838106524001,
+            "auc_strict": 0.8485838106524001
+          }
+        }
+      ]
+    },
+    {
+      "config": "baseline (Gorse default)",
+      "n_factors": 16,
+      "seed": 3,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 16
+      },
+      "train_seconds": 46.412021704,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.9102758,
+        "Recall": 0.82026005,
+        "Accuracy": 0.91389465,
+        "AUC": 0.95544416
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 1,
+        "auc": 0.9554483678145131,
+        "auc_strict": 0.9554483651011574
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7822,
+        "fp": 771,
+        "tn": 18553,
+        "fn": 1714,
+        "zero_neg": 0,
+        "precision": 0.9102758058885139,
+        "recall": 0.8202600671140939,
+        "accuracy": 0.9138946638946639
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 62,
+        "auc": 0.9726557919634671,
+        "auc_strict": 0.9726557885522001
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.9707509618489409,
+            "auc_strict": 0.9707509618489409
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 1,
+            "auc": 0.8483302095735178,
+            "auc_strict": 0.848330187866672
+          }
+        }
+      ]
+    },
+    {
+      "config": "baseline (Gorse default)",
+      "n_factors": 16,
+      "seed": 4,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 16
+      },
+      "train_seconds": 46.153131498,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.9108888,
+        "Recall": 0.821099,
+        "Accuracy": 0.9143451,
+        "AUC": 0.9555633
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 0,
+        "auc": 0.9555646269669875,
+        "auc_strict": 0.9555646269669875
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7830,
+        "fp": 766,
+        "tn": 18558,
+        "fn": 1706,
+        "zero_neg": 0,
+        "precision": 0.9108887854816193,
+        "recall": 0.8210989932885906,
+        "accuracy": 0.9143451143451143
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 66,
+        "auc": 0.9725984289773696,
+        "auc_strict": 0.9725984253460208
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.9707589685740443,
+            "auc_strict": 0.9707589685740443
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.8492042357175901,
+            "auc_strict": 0.8492042357175901
+          }
+        }
+      ]
+    },
+    {
+      "config": "comparison",
+      "n_factors": 32,
+      "seed": 0,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 32
+      },
+      "train_seconds": 67.722475089,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.9155919,
+        "Recall": 0.83378774,
+        "Accuracy": 0.9196812,
+        "AUC": 0.95914876
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 2,
+        "auc": 0.9591422027620833,
+        "auc_strict": 0.9591421973353718
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7951,
+        "fp": 733,
+        "tn": 18591,
+        "fn": 1585,
+        "zero_neg": 0,
+        "precision": 0.9155918931368033,
+        "recall": 0.8337877516778524,
+        "accuracy": 0.9196812196812196
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 47,
+        "auc": 0.9774359314059661,
+        "auc_strict": 0.9774359288200056
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 1,
+            "auc": 0.9745285018823184,
+            "auc_strict": 0.9745284987813405
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 1,
+            "auc": 0.8514381089204369,
+            "auc_strict": 0.8514380872135912
+          }
+        }
+      ]
+    },
+    {
+      "config": "comparison",
+      "n_factors": 32,
+      "seed": 1,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 32
+      },
+      "train_seconds": 67.305440484,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.91504323,
+        "Recall": 0.8324245,
+        "Accuracy": 0.9190922,
+        "AUC": 0.95905656
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 4,
+        "auc": 0.9590501223224172,
+        "auc_strict": 0.9590501114689943
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7938,
+        "fp": 737,
+        "tn": 18587,
+        "fn": 1598,
+        "zero_neg": 0,
+        "precision": 0.915043227665706,
+        "recall": 0.8324244966442953,
+        "accuracy": 0.9190921690921691
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 46,
+        "auc": 0.9772433524521587,
+        "auc_strict": 0.9772433499212186
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 2,
+            "auc": 0.9743416958687828,
+            "auc_strict": 0.974341689666827
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 2,
+            "auc": 0.8520091074978571,
+            "auc_strict": 0.8520090640841657
+          }
+        }
+      ]
+    },
+    {
+      "config": "comparison",
+      "n_factors": 32,
+      "seed": 2,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 32
+      },
+      "train_seconds": 68.143554032,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.9171092,
+        "Recall": 0.8330537,
+        "Accuracy": 0.9199584,
+        "AUC": 0.95950943
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 2,
+        "auc": 0.959505043542196,
+        "auc_strict": 0.9595050381154846
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7944,
+        "fp": 718,
+        "tn": 18606,
+        "fn": 1592,
+        "zero_neg": 0,
+        "precision": 0.917109212652967,
+        "recall": 0.8330536912751678,
+        "accuracy": 0.91995841995842
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 61,
+        "auc": 0.9779253004402902,
+        "auc_strict": 0.9779252970840437
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 1,
+            "auc": 0.97488100245141,
+            "auc_strict": 0.9748809993504319
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 1,
+            "auc": 0.8518733311776988,
+            "auc_strict": 0.851873309470853
+          }
+        }
+      ]
+    },
+    {
+      "config": "comparison",
+      "n_factors": 32,
+      "seed": 3,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 32
+      },
+      "train_seconds": 69.101789284,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.9155417,
+        "Recall": 0.8321099,
+        "Accuracy": 0.9191615,
+        "AUC": 0.95893276
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 0,
+        "auc": 0.958934679890014,
+        "auc_strict": 0.958934679890014
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7935,
+        "fp": 732,
+        "tn": 18592,
+        "fn": 1601,
+        "zero_neg": 0,
+        "precision": 0.9155417099342333,
+        "recall": 0.832109899328859,
+        "accuracy": 0.9191614691614691
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 41,
+        "auc": 0.9772785574432035,
+        "auc_strict": 0.9772785551873656
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.9742753659501308,
+            "auc_strict": 0.9742753659501308
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.8515498774691971,
+            "auc_strict": 0.8515498774691971
+          }
+        }
+      ]
+    },
+    {
+      "config": "comparison",
+      "n_factors": 32,
+      "seed": 4,
+      "params": {
+        "NEpochs": 50,
+        "NFactors": 32
+      },
+      "train_seconds": 68.464696034,
+      "gorse_evaluate_classification": {
+        "RMSE": 0,
+        "Precision": 0.916484,
+        "Recall": 0.83315855,
+        "Accuracy": 0.91978514,
+        "AUC": 0.95937866
+      },
+      "independent_auc": {
+        "n_pos": 9536,
+        "n_neg": 19324,
+        "tie_pairs": 0,
+        "auc": 0.9593927811626951,
+        "auc_strict": 0.9593927811626951
+      },
+      "threshold_logit_gt_0": {
+        "tp": 7945,
+        "fp": 724,
+        "tn": 18600,
+        "fn": 1591,
+        "zero_neg": 0,
+        "precision": 0.916484023532126,
+        "recall": 0.8331585570469798,
+        "accuracy": 0.9197851697851698
+      },
+      "train_auc": {
+        "n_pos": 67604,
+        "n_neg": 134423,
+        "tie_pairs": 41,
+        "auc": 0.9778601812233279,
+        "auc_strict": 0.97786017896749
+      },
+      "segments": [
+        {
+          "name": "repeat positives (pair positive in training) vs all negatives",
+          "rows": 27668,
+          "auc": {
+            "n_pos": 8344,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.9747935083581527,
+            "auc_strict": 0.9747935083581527
+          }
+        },
+        {
+          "name": "new-pair positives (pair not in training) vs all negatives",
+          "rows": 20516,
+          "auc": {
+            "n_pos": 1192,
+            "n_neg": 19324,
+            "tie_pairs": 0,
+            "auc": 0.8515876907944914,
+            "auc_strict": 0.8515876907944914
+          }
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "config": "baseline (Gorse default)",
+      "n_factors": 16,
+      "seeds": 5,
+      "auc_mean": 0.9553948283195496,
+      "auc_std": 0.0008522289854208765,
+      "auc_min": 0.9539631009101868,
+      "auc_max": 0.9562112092971802,
+      "precision_mean": 0.9104561090469361,
+      "recall_mean": 0.820595633983612,
+      "accuracy_mean": 0.9140540361404419,
+      "train_auc_mean": 0.9725594642418584,
+      "repeat_pos_auc_mean": 0.9707085429511745,
+      "new_pos_auc_mean": 0.8482329542218252,
+      "train_seconds_mean": 46.195803866999995
+    },
+    {
+      "config": "comparison",
+      "n_factors": 32,
+      "seeds": 5,
+      "auc_mean": 0.9592052340507508,
+      "auc_std": 0.0002356642102950276,
+      "auc_min": 0.9589327573776245,
+      "auc_max": 0.9595094323158264,
+      "precision_mean": 0.9159540057182312,
+      "recall_mean": 0.8329068899154664,
+      "accuracy_mean": 0.9195356845855713,
+      "train_auc_mean": 0.9775486645929892,
+      "repeat_pos_auc_mean": 0.9745640149021589,
+      "new_pos_auc_mean": 0.8516916231719364,
+      "train_seconds_mean": 68.14759098459999
+    }
+  ],
+  "repeat_check": {
+    "config": "baseline",
+    "seed": 0,
+    "auc_first": 0.9539631,
+    "auc_second": 0.9539631,
+    "identical": true
+  }
+}

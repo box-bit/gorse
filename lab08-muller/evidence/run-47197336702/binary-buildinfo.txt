@@ -1,0 +1,6 @@
+	path	github.com/gorse-io/gorse/lab08-muller/evalctr
+	build	DefaultGODEBUG=randseednop=0
+	build	vcs=git
+	build	vcs.revision=b7c6c8c899c75f5174d63464816b748006d513e0
+	build	vcs.time=2026-12-03T20:34:06Z
+	build	vcs.modified=false

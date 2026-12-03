@@ -1,0 +1,15 @@
+repository    = box-bit/gorse
+ref           = refs/heads/lab08-muller
+GITHUB_SHA    = b7c6c8c899c75f5174d63464816b748006d513e0
+checkout HEAD = b7c6c8c899c75f5174d63464816b748006d513e0
+modified      = 0 files
+os            = Ubuntu 24.04.5 LTS (Linux 7.0.0-1018-aws x86_64)
+runner image  = ubuntu24 20261129.29.1
+cpus          = 4
+go            = go version go1.26.11 linux/amd64
+model/ctr     = /home/runner/work/gorse/gorse/model/ctr
+model/ctr tree hash = 1a1f19b60a2b95b162f23a0c2a66a0bf7da5e456
+data url      = https://cdn.gorse.io/datasets/frappe.zip
+zip sha256    = b3a08d0579be333184c7bcf0ca2ac7c090acce63b4e8b5ddb66d06c82be86409 (verified)
+train rows    = 202027
+test rows     = 28860

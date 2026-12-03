@@ -1,0 +1,11 @@
+=== RUN   TestComputeAUC_HandComputed
+--- PASS: TestComputeAUC_HandComputed (0.00s)
+=== RUN   TestComputeAUC_MatchesGorse
+--- PASS: TestComputeAUC_MatchesGorse (0.00s)
+=== RUN   TestComputeThreshold_MatchesGorse
+--- PASS: TestComputeThreshold_MatchesGorse (0.00s)
+=== RUN   TestMeanStd
+--- PASS: TestMeanStd (0.00s)
+PASS
+ok  	github.com/gorse-io/gorse/lab08-muller/evalctr	0.010s
+ok  	github.com/gorse-io/gorse/model/ctr	0.007s
