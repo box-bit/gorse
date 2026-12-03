@@ -1,0 +1,17 @@
+repository:        box-bit/gorse
+ref:               refs/heads/lab8-ai-quality
+GITHUB_SHA:        124ced52a267081357cdf9fb158436b364992baf
+checkout HEAD:     124ced52a267081357cdf9fb158436b364992baf
+working tree:      0 modified files
+os:                Ubuntu 24.04.5 LTS (Linux 7.0.0-1018-aws x86_64)
+runner image:      ubuntu24 20261129.29.1
+cpu:               4 x Intel(R) Xeon(R) 6975P-C
+go:                go version go1.26.11 linux/amd64
+module:            github.com/gorse-io/gorse
+model/cf package:  /home/runner/work/gorse/gorse/model/cf
+sha256:            024f6d8edcef68914337374f20c8e82df47e067d8eb97499cb4300cdc7328a6a  model/cf/model.go
+sha256:            82a287d10ae5449867dc5b3c2800700093844aafda7dcf3500188b6f27aa8f36  model/cf/evaluator.go
+sha256:            7236ae17f7d4520a91d2933d5422e21be6b8f361ddb37dd8033ef23b63943e1f  dataset/dataset.go
+zip md5: actual=0e33842e24a9c977be4e0107933c0723 pinned=0e33842e24a9c977be4e0107933c0723 published=0e33842e24a9c977be4e0107933c0723
+100000 ml-100k/u.data
+evaluation wall time: 9s
