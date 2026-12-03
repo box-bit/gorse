@@ -1,0 +1,666 @@
+{
+  "provenance": {
+    "vcs_revision": "124ced52a267081357cdf9fb158436b364992baf",
+    "vcs_modified": "false",
+    "vcs_time": "2026-12-03T13:26:15Z",
+    "module": "github.com/gorse-io/gorse",
+    "go_version": "go1.26.11",
+    "platform": "linux/amd64",
+    "num_cpu": 4,
+    "started_utc": "2026-12-03T13:27:00Z"
+  },
+  "protocol": {
+    "early_stopping_patience": 0,
+    "fit_jobs": 1,
+    "hyperparameters": "Gorse defaults; BPR: factors 16, epochs 100, lr 0.05, reg 0.01, init std 0.001; ALS: factors 16, epochs 50, reg 0.06, alpha 0.001, init std 0.1",
+    "k": 10,
+    "negative_sampler": "Dataset.SampleUserNegatives (seed 0)",
+    "negatives": 100,
+    "relevance": "rating \u003e= 4",
+    "seeds": 5,
+    "split": "dataset.SplitLatest: latest liked movie per user held out"
+  },
+  "data": {
+    "file": "u.data",
+    "sha256": "06416e597f82b7342361e41163890c81036900f418ad91315590814211dca490",
+    "md5": "6e47046882bad158b0efbb84cd5cb987",
+    "ratings": 100000,
+    "positive_ratings": 55375,
+    "users": 943,
+    "items": 1682,
+    "items_with_a_positive_rating": 1447,
+    "train_feedback": 54433,
+    "test_feedback": 942,
+    "users_evaluated": 942,
+    "users_without_positive_rating": 1,
+    "min_train_feedback_per_evaluated_user": 2,
+    "held_out_movies_with_no_training_like": 15,
+    "users_whose_latest_like_shares_its_second": 305,
+    "held_out_star_distribution": {
+      "4": 641,
+      "5": 301
+    },
+    "negatives_per_user": 100,
+    "negatives_the_user_rated_below_threshold": 2765,
+    "negatives_the_user_never_rated": 91435,
+    "random_ranking_expected_ndcg": 0.04498573602067668,
+    "random_ranking_expected_recall": 0.09900990099009901
+  },
+  "aggregates": [
+    {
+      "model": "Popularity",
+      "runs": 1,
+      "values": {
+        "fit_seconds_mean": 0,
+        "ndcg_max": 0.24701584802817894,
+        "ndcg_mean": 0.24701584802817894,
+        "ndcg_min": 0.24701584802817894,
+        "ndcg_std": 0,
+        "recall_mean": 0.4426751592356688,
+        "recall_std": 0
+      }
+    },
+    {
+      "model": "BPR",
+      "runs": 5,
+      "values": {
+        "fit_seconds_mean": 1.0457434604,
+        "ndcg_max": 0.3894580006599426,
+        "ndcg_mean": 0.38250415325164794,
+        "ndcg_min": 0.3755856454372406,
+        "ndcg_std": 0.005483190762140143,
+        "recall_mean": 0.6641189336776734,
+        "recall_std": 0.010789464366987024
+      }
+    },
+    {
+      "model": "ALS",
+      "runs": 5,
+      "values": {
+        "fit_seconds_mean": 0.6280242496,
+        "ndcg_max": 0.2993411719799042,
+        "ndcg_mean": 0.2910032868385315,
+        "ndcg_min": 0.2751830518245697,
+        "ndcg_std": 0.009973681556770664,
+        "recall_mean": 0.5677282571792602,
+        "recall_std": 0.004711760443592435
+      }
+    }
+  ],
+  "bpr_vs_als_paired_hits": [
+    {
+      "seed": 0,
+      "both_hit": 481,
+      "only_bpr_hit": 149,
+      "only_als_hit": 58,
+      "neither_hit": 254,
+      "mcnemar_exact_p": 2.034385231641319e-10
+    },
+    {
+      "seed": 1,
+      "both_hit": 477,
+      "only_bpr_hit": 162,
+      "only_als_hit": 61,
+      "neither_hit": 242,
+      "mcnemar_exact_p": 9.41975732454276e-12
+    },
+    {
+      "seed": 2,
+      "both_hit": 471,
+      "only_bpr_hit": 143,
+      "only_als_hit": 62,
+      "neither_hit": 266,
+      "mcnemar_exact_p": 1.5121526613283785e-8
+    },
+    {
+      "seed": 3,
+      "both_hit": 474,
+      "only_bpr_hit": 154,
+      "only_als_hit": 62,
+      "neither_hit": 252,
+      "mcnemar_exact_p": 3.2313175883972914e-10
+    },
+    {
+      "seed": 4,
+      "both_hit": 465,
+      "only_bpr_hit": 152,
+      "only_als_hit": 63,
+      "neither_hit": 262,
+      "mcnemar_exact_p": 1.1404059151072608e-9
+    }
+  ],
+  "runs": [
+    {
+      "model": "Popularity",
+      "seed": -1,
+      "params": null,
+      "fit_seconds": 0,
+      "users_evaluated": 942,
+      "hits_at_k": 417,
+      "gorse_cf_evaluate": {
+        "ndcg": 0.24701584802817894,
+        "recall": 0.4426751592356688,
+        "precision": 0.04426751592356688
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.24701584802817894,
+        "recall": 0.4426751592356688
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.24701584562548143,
+        "recall": 0.4426751592356688
+      },
+      "median_rank_of_held_out": 13,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0,
+          "recall": 0
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.11779160512634147,
+          "recall": 0.3448275862068966
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.6355485490029332,
+          "recall": 1
+        }
+      ]
+    },
+    {
+      "model": "BPR",
+      "seed": 0,
+      "params": {
+        "RandomState": 0
+      },
+      "fit_seconds": 1.053024683,
+      "users_evaluated": 942,
+      "hits_at_k": 630,
+      "gorse_fit_score": {
+        "ndcg": 0.3894580006599426,
+        "recall": 0.6687898635864258,
+        "precision": 0.06687857210636139
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.3894580006599426,
+        "recall": 0.6687898635864258,
+        "precision": 0.06687857210636139
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.38945854665620566,
+        "recall": 0.6687898089171974
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.38945854238730737,
+        "recall": 0.6687898089171974
+      },
+      "median_rank_of_held_out": 6,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.17659284930421118,
+          "recall": 0.40822784810126583
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.39898822959674124,
+          "recall": 0.7178683385579937
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.5986624146819286,
+          "recall": 0.8859934853420195
+        }
+      ]
+    },
+    {
+      "model": "BPR",
+      "seed": 1,
+      "params": {
+        "RandomState": 1
+      },
+      "fit_seconds": 1.032896487,
+      "users_evaluated": 942,
+      "hits_at_k": 639,
+      "gorse_fit_score": {
+        "ndcg": 0.38399538397789,
+        "recall": 0.6783440113067627,
+        "precision": 0.06783396750688553
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.38399538397789,
+        "recall": 0.6783440113067627,
+        "precision": 0.06783396750688553
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.38399612995343096,
+        "recall": 0.678343949044586
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.3839961259398525,
+        "recall": 0.678343949044586
+      },
+      "median_rank_of_held_out": 6,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.17676837136831192,
+          "recall": 0.40822784810126583
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.3858415934150987,
+          "recall": 0.7335423197492164
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.595381358252565,
+          "recall": 0.8990228013029316
+        }
+      ]
+    },
+    {
+      "model": "BPR",
+      "seed": 2,
+      "params": {
+        "RandomState": 2
+      },
+      "fit_seconds": 1.049440864,
+      "users_evaluated": 942,
+      "hits_at_k": 614,
+      "gorse_fit_score": {
+        "ndcg": 0.3755856454372406,
+        "recall": 0.6518046855926514,
+        "precision": 0.06518008559942245
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.3755856454372406,
+        "recall": 0.6518046855926514,
+        "precision": 0.06518008559942245
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.3755861603656898,
+        "recall": 0.6518046709129511
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.3755861564270408,
+        "recall": 0.6518046709129511
+      },
+      "median_rank_of_held_out": 6,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.16341140331386889,
+          "recall": 0.3575949367088608
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.39488637065763527,
+          "recall": 0.7241379310344828
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.5739263963104362,
+          "recall": 0.8794788273615635
+        }
+      ]
+    },
+    {
+      "model": "BPR",
+      "seed": 3,
+      "params": {
+        "RandomState": 3
+      },
+      "fit_seconds": 1.060745587,
+      "users_evaluated": 942,
+      "hits_at_k": 628,
+      "gorse_fit_score": {
+        "ndcg": 0.37852755188941956,
+        "recall": 0.6666666865348816,
+        "precision": 0.06666626036167145
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.37852755188941956,
+        "recall": 0.6666666865348816,
+        "precision": 0.06666626036167145
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.37852819456922526,
+        "recall": 0.6666666666666666
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.3785281906508367,
+        "recall": 0.6666666666666666
+      },
+      "median_rank_of_held_out": 6,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.1807517200491968,
+          "recall": 0.40189873417721517
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.392276496283189,
+          "recall": 0.7178683385579937
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.5678169698475701,
+          "recall": 0.8859934853420195
+        }
+      ]
+    },
+    {
+      "model": "BPR",
+      "seed": 4,
+      "params": {
+        "RandomState": 4
+      },
+      "fit_seconds": 1.032609681,
+      "users_evaluated": 942,
+      "hits_at_k": 617,
+      "gorse_fit_score": {
+        "ndcg": 0.38495418429374695,
+        "recall": 0.6549894213676453,
+        "precision": 0.06549855321645737
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.38495418429374695,
+        "recall": 0.6549894213676453,
+        "precision": 0.06549855321645737
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.38495478951500733,
+        "recall": 0.6549893842887473
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.38495478542202066,
+        "recall": 0.6549893842887473
+      },
+      "median_rank_of_held_out": 6,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.17260622861886177,
+          "recall": 0.37341772151898733
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.3985043648786361,
+          "recall": 0.7178683385579937
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.5894493395039014,
+          "recall": 0.8794788273615635
+        }
+      ]
+    },
+    {
+      "model": "ALS",
+      "seed": 0,
+      "params": {
+        "RandomState": 0
+      },
+      "fit_seconds": 0.624579031,
+      "users_evaluated": 942,
+      "hits_at_k": 539,
+      "gorse_fit_score": {
+        "ndcg": 0.2993411719799042,
+        "recall": 0.5721868872642517,
+        "precision": 0.05721842125058174
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.2993411719799042,
+        "recall": 0.5721868872642517,
+        "precision": 0.05721842125058174
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.2993411929237868,
+        "recall": 0.5721868365180467
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.2993411894080141,
+        "recall": 0.5721868365180467
+      },
+      "median_rank_of_held_out": 8,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.13093509805878878,
+          "recall": 0.2689873417721519
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.3486673545223267,
+          "recall": 0.6614420062695925
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.42143004346302915,
+          "recall": 0.7915309446254072
+        }
+      ]
+    },
+    {
+      "model": "ALS",
+      "seed": 1,
+      "params": {
+        "RandomState": 1
+      },
+      "fit_seconds": 0.625181982,
+      "users_evaluated": 942,
+      "hits_at_k": 538,
+      "gorse_fit_score": {
+        "ndcg": 0.29854461550712585,
+        "recall": 0.5711252689361572,
+        "precision": 0.05711226537823677
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.29854461550712585,
+        "recall": 0.5711252689361572,
+        "precision": 0.05711226537823677
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.29854468488769165,
+        "recall": 0.5711252653927813
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.2985446814027156,
+        "recall": 0.5711252653927813
+      },
+      "median_rank_of_held_out": 8,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.12634990360433118,
+          "recall": 0.2689873417721519
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.35278646861329205,
+          "recall": 0.6677115987460815
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.4194255272141663,
+          "recall": 0.7817589576547231
+        }
+      ]
+    },
+    {
+      "model": "ALS",
+      "seed": 2,
+      "params": {
+        "RandomState": 2
+      },
+      "fit_seconds": 0.625385164,
+      "users_evaluated": 942,
+      "hits_at_k": 533,
+      "gorse_fit_score": {
+        "ndcg": 0.2942313849925995,
+        "recall": 0.5658174157142639,
+        "precision": 0.056581489741802216
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.2942313849925995,
+        "recall": 0.5658174157142639,
+        "precision": 0.056581489741802216
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.29423147651926473,
+        "recall": 0.5658174097664543
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.29423147296189356,
+        "recall": 0.5658174097664543
+      },
+      "median_rank_of_held_out": 9,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.12942476760618274,
+          "recall": 0.26582278481012656
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.3329440871050097,
+          "recall": 0.6332288401253918
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.42364383446271026,
+          "recall": 0.8045602605863192
+        }
+      ]
+    },
+    {
+      "model": "ALS",
+      "seed": 3,
+      "params": {
+        "RandomState": 3
+      },
+      "fit_seconds": 0.639552007,
+      "users_evaluated": 942,
+      "hits_at_k": 536,
+      "gorse_fit_score": {
+        "ndcg": 0.28771620988845825,
+        "recall": 0.5690021514892578,
+        "precision": 0.05689995363354683
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.28771620988845825,
+        "recall": 0.5690021514892578,
+        "precision": 0.05689995363354683
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.2877161946709242,
+        "recall": 0.5690021231422505
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.28771619076534316,
+        "recall": 0.5690021231422505
+      },
+      "median_rank_of_held_out": 9,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.149184117876259,
+          "recall": 0.3069620253164557
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.3220848764619106,
+          "recall": 0.6426332288401254
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.3945973773964354,
+          "recall": 0.762214983713355
+        }
+      ]
+    },
+    {
+      "model": "ALS",
+      "seed": 4,
+      "params": {
+        "RandomState": 4
+      },
+      "fit_seconds": 0.625423064,
+      "users_evaluated": 942,
+      "hits_at_k": 528,
+      "gorse_fit_score": {
+        "ndcg": 0.2751830518245697,
+        "recall": 0.5605095624923706,
+        "precision": 0.05605071038007736
+      },
+      "gorse_cf_evaluate": {
+        "ndcg": 0.2751830518245697,
+        "recall": 0.5605095624923706,
+        "precision": 0.05605071038007736
+      },
+      "gorse_metric_functions_per_user_mean": {
+        "ndcg": 0.27518303932784216,
+        "recall": 0.5605095541401274
+      },
+      "recomputed_from_rank": {
+        "ndcg": 0.2751830355066141,
+        "recall": 0.5605095541401274
+      },
+      "median_rank_of_held_out": 9,
+      "by_held_out_popularity_tercile": [
+        {
+          "group": "least popular third (held-out movie liked by 0-41 training users)",
+          "users": 316,
+          "ndcg": 0.11953216810683824,
+          "recall": 0.27848101265822783
+        },
+        {
+          "group": "middle third (42-125)",
+          "users": 319,
+          "ndcg": 0.30350225169470496,
+          "recall": 0.6112852664576802
+        },
+        {
+          "group": "most popular third (126-495)",
+          "users": 307,
+          "ndcg": 0.4059708014164775,
+          "recall": 0.7980456026058632
+        }
+      ]
+    }
+  ]
+}

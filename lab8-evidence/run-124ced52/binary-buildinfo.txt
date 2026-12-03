@@ -1,0 +1,12 @@
+	path	github.com/gorse-io/gorse/lab8/evaluate
+	mod	github.com/gorse-io/gorse	v0.0.0-20261203132615-124ced52a267	
+	dep	modernc.org/libc	v1.70.0	h1:U58NawXqXbgpZ/dcdS9kMshu08aiA6b7gusEusqzNkw=
+	dep	modernc.org/mathutil	v1.7.1	h1:GCZVGXdaN8gTqB1Mf/usp1Y/hSqgI2vAGGP4jZMCxOU=
+	dep	modernc.org/memory	v1.11.0	h1:o4QC8aMQzmcwCK3t3Ux/ZHmwFPzE6hf2Y5LbkRs+hbI=
+	dep	modernc.org/sqlite	v1.47.0	h1:R1XyaNpoW4Et9yly+I2EeX7pBza/w+pmYee/0HJDyKk=
+	dep	modernc.org/strutil	v1.2.1	h1:UneZBkQA+DX2Rp35KcM69cSsNES9ly8mQWD71HKlOA0=
+	build	-buildmode=exe
+	build	vcs=git
+	build	vcs.revision=124ced52a267081357cdf9fb158436b364992baf
+	build	vcs.time=2026-12-03T13:26:15Z
+	build	vcs.modified=false

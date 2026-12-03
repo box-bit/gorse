@@ -1,0 +1,32 @@
+=== RUN   TestNDCG
+--- PASS: TestNDCG (0.00s)
+=== RUN   TestPrecision
+--- PASS: TestPrecision (0.00s)
+=== RUN   TestRecall
+--- PASS: TestRecall (0.00s)
+=== RUN   TestAP
+--- PASS: TestAP (0.00s)
+=== RUN   TestRR
+--- PASS: TestRR (0.00s)
+=== RUN   TestHR
+--- PASS: TestHR (0.00s)
+=== RUN   TestEvaluate
+--- PASS: TestEvaluate (0.00s)
+PASS
+ok  	github.com/gorse-io/gorse/model/cf	0.007s
+=== RUN   TestReadRatingsRejectsMalformedLine
+--- PASS: TestReadRatingsRejectsMalformedLine (0.00s)
+=== RUN   TestSplitHoldsOutLatestLikedMovie
+--- PASS: TestSplitHoldsOutLatestLikedMovie (0.00s)
+=== RUN   TestNegativesNeverContainALikedMovie
+--- PASS: TestNegativesNeverContainALikedMovie (0.00s)
+=== RUN   TestValidateDetectsLeakage
+--- PASS: TestValidateDetectsLeakage (0.00s)
+=== RUN   TestMetricsFromRankMatchGorseMetricFunctions
+--- PASS: TestMetricsFromRankMatchGorseMetricFunctions (0.00s)
+=== RUN   TestPopularityTieDoesNotFavourHeldOutMovie
+--- PASS: TestPopularityTieDoesNotFavourHeldOutMovie (0.00s)
+=== RUN   TestMcNemarExact
+--- PASS: TestMcNemarExact (0.00s)
+PASS
+ok  	github.com/gorse-io/gorse/lab8/evaluate	0.007s
