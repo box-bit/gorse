@@ -57,9 +57,9 @@ jobs:
             echo "go:                $(go version)"
             echo "module:            $(go list -m)"
             echo "model/cf package:  $(go list -f '{{.Dir}}' ./model/cf)"
-            echo "sha256 model.go:     $(sha256sum model/cf/model.go | cut -d' ' -f1)"
-            echo "sha256 evaluator.go: $(sha256sum model/cf/evaluator.go | cut -d' ' -f1)"
-            echo "sha256 dataset.go:   $(sha256sum dataset/dataset.go | cut -d' ' -f1)"
+            # "<hash>  <file>" order: a "file.go: text" line would be picked up
+            # by setup-go's problem matcher as a (false) compiler error
+            sha256sum model/cf/model.go model/cf/evaluator.go dataset/dataset.go | sed 's/^/sha256:            /'
           } | tee "$OUT/provenance.txt"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -z "$(git status --porcelain)"
