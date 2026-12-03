@@ -1,0 +1,118 @@
+# Lab #8 (Ondrej Müller) - evaluate the OUTPUT QUALITY of Gorse's
+# click-through-rate ranker (model/ctr, AFM factorization machine), built from
+# THIS fork's commit, on the held-out test file of the Frappe dataset.
+#
+# Protocol: Gorse's built-in Frappe train/test files (pinned by SHA-256) are used
+# as provided; the model is trained with Gorse's default hyperparameters and early
+# stopping OFF, so the test rows never influence training; only NFactors differs
+# between the baseline (16 = Gorse default) and the comparison (32); seeds 0-4;
+# scored with Gorse's own ctr.EvaluateClassification plus an independent AUC.
+# See lab08-muller/evalctr/main.go and lab08-muller/LAB8_ANALYSIS.md.
+name: Lab08 (Muller) - CTR ranker quality
+
+on:
+  push:
+    branches:
+      - lab08-muller
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DATA_URL: https://cdn.gorse.io/datasets/frappe.zip
+  # pinned when the investigation was designed (2026-12-03)
+  DATA_ZIP_SHA256: b3a08d0579be333184c7bcf0ca2ac7c090acce63b4e8b5ddb66d06c82be86409
+  TRAIN_SHA256: 53c40e234c98754d8de72b2cb8136b46961452efc28be4731a2a52cc0050f6f8
+  TEST_SHA256: a2ebaef3a9af8e55f8bb0d08bc4923965e42e43760ebd7635ac2f8c5db99e097
+  FACTORS: '16,32'
+  SEEDS: '5'
+
+jobs:
+  evaluate:
+    name: evaluate CTR ranker on Frappe (ubuntu-24.04, CPU)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out the fork at the pushed commit
+        uses: actions/checkout@v7
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Record environment and source provenance
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/lab08-muller-results"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          mkdir -p "$OUT"
+          {
+            echo "repository    = $GITHUB_REPOSITORY"
+            echo "ref           = $GITHUB_REF"
+            echo "GITHUB_SHA    = $GITHUB_SHA"
+            echo "checkout HEAD = $(git rev-parse HEAD)"
+            echo "modified      = $(git status --porcelain | wc -l) files"
+            echo "os            = $(. /etc/os-release && echo "$PRETTY_NAME") ($(uname -srm))"
+            echo "runner image  = ${ImageOS:-?} ${ImageVersion:-?}"
+            echo "cpus          = $(nproc)"
+            echo "go            = $(go version)"
+            echo "model/ctr     = $(go list -f '{{.Dir}}' ./model/ctr)"
+            echo "model/ctr tree hash = $(git rev-parse HEAD:model/ctr)"
+          } | tee "$OUT/provenance.txt"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+
+      - name: Download Frappe and verify checksums
+        run: |
+          set -euo pipefail
+          DATA_DIR="$HOME/.gorse/dataset"
+          mkdir -p "$DATA_DIR" "$RUNNER_TEMP/dl"
+          curl -sSfL --retry 3 -o "$RUNNER_TEMP/dl/frappe.zip" "$DATA_URL"
+          echo "$DATA_ZIP_SHA256  $RUNNER_TEMP/dl/frappe.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/dl/frappe.zip" -d "$DATA_DIR"
+          echo "$TRAIN_SHA256  $DATA_DIR/frappe/train.libfm" | sha256sum -c -
+          echo "$TEST_SHA256  $DATA_DIR/frappe/test.libfm" | sha256sum -c -
+          {
+            echo "data url      = $DATA_URL"
+            echo "zip sha256    = $DATA_ZIP_SHA256 (verified)"
+            echo "train rows    = $(wc -l < "$DATA_DIR/frappe/train.libfm")"
+            echo "test rows     = $(wc -l < "$DATA_DIR/frappe/test.libfm")"
+          } | tee -a "$OUT/provenance.txt"
+
+      - name: Unit tests - metric code and Gorse's ctr evaluator
+        run: |
+          set -euo pipefail
+          go test -count=1 -v ./lab08-muller/... | tee "$OUT/unit-tests.txt"
+          go test -count=1 -run 'AUC|Precision|Recall|Accuracy' ./model/ctr/ | tee -a "$OUT/unit-tests.txt"
+
+      - name: Build the evaluation from the checked-out source
+        run: |
+          set -euo pipefail
+          go build -o "$RUNNER_TEMP/evalctr" ./lab08-muller/evalctr
+          go version -m "$RUNNER_TEMP/evalctr" | grep -E 'path|vcs|GODEBUG' | tee "$OUT/binary-buildinfo.txt"
+          rev=$(go version -m "$RUNNER_TEMP/evalctr" | awk '$2 ~ /^vcs.revision=/{print substr($2,14)}')
+          modified=$(go version -m "$RUNNER_TEMP/evalctr" | awk '$2 ~ /^vcs.modified=/{print substr($2,14)}')
+          echo "binary vcs.revision=$rev vcs.modified=$modified"
+          test "$rev" = "$GITHUB_SHA"
+          test "$modified" = "false"
+
+      - name: Evaluate (baseline 16 factors vs comparison 32 factors, seeds 0-4)
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/evalctr" -factors "$FACTORS" -seeds "$SEEDS" -jobs "$(nproc)" -out "$OUT" 2>&1 \
+            | tee "$OUT/evaluation.log" \
+            | grep -E '^(PROVENANCE|DATASET|RESULT|SUMMARY|ERROR|wrote)'
+
+      - name: Publish the report to the job summary
+        if: always()
+        run: |
+          if [ -f "$OUT/report.md" ]; then cat "$OUT/report.md" >> "$GITHUB_STEP_SUMMARY"; else echo "no report produced" >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lab08-muller-results-${{ github.sha }}
+          path: ${{ env.OUT }}
+          retention-days: 90
