@@ -84,8 +84,8 @@ All BPR and ALS values are from `cf.Evaluate`; the independent recomputation fro
 | Item | Link / contribution |
 |---|---|
 | Final `LAB8_ANALYSIS.md` URL | <https://github.com/box-bit/gorse/blob/semester-investigation/LAB8_ANALYSIS.md> |
-| Pull request URL | _to be added after the PR is opened_ |
-| Merged-commit URL | _to be added after the merge_ |
+| Pull request URL | <https://github.com/box-bit/gorse/pull/2> (`lab8-ai-quality` → `semester-investigation`, merge commit, not squash) |
+| Merged-commit URL | [`7929fad226eff2c544096ee38bc7f6b9c0cca28a`](https://github.com/box-bit/gorse/commit/7929fad226eff2c544096ee38bc7f6b9c0cca28a) |
 | Student 1 - meaningful contribution and commit link(s) | Alessandro Fantesini (`box-bit`), individual: evaluation design and implementation [`514074fe`](https://github.com/box-bit/gorse/commit/514074fe158edb2ed67f28f735e818ebd9d27515), CI workflow [`1ca0f750`](https://github.com/box-bit/gorse/commit/1ca0f750be253ac43fefd36918b5c8193eb53e06), workflow fix [`124ced52`](https://github.com/box-bit/gorse/commit/124ced52a267081357cdf9fb158436b364992baf), analysis record and evidence (this file) |
 | Student 2 - meaningful contribution and commit link(s), if applicable | N/A (individual) |
 | LLM assistance used (if any), and how its output was checked | Claude Code (Claude Opus 5.5) was used to read the Gorse source (evaluator, split, master training path), draft the evaluator, tests and workflow, and draft this record. All design decisions (protocol, relevance threshold, BPR vs ALS, scale) were made by me. **Checks:** (1) the GroupLens checksum, and a cross-check of Gorse's ready-made split against the original file; (2) 7 unit tests on a hand-made dataset, including one that plants a leak and must be caught; (3) run-time validation of the split and negatives against the raw ratings; (4) `cf.Evaluate` recomputed independently from ranks for every run; (5) two local runs and two CI runs give identical results; (6) manual reading of the cited Gorse source lines. |
