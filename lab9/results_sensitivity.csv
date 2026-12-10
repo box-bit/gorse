@@ -1,0 +1,4 @@
+scenario,ML_prs,ML_with_tests,ML_pct,nonML_prs,nonML_with_tests,nonML_pct,difference_pp,fisher_p
+Math PRs excluded,8,8,100.0,10,8,80.0,20.0,0.477
+Math PRs as ML,13,10,76.9,10,8,80.0,-3.1,1.0
+Math PRs as non-ML,8,8,100.0,15,10,66.7,33.3,0.122

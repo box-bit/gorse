@@ -1,0 +1,26 @@
+draw,pr,title,url,result
+1,934,enable HNSW index for matrix factorization by default,https://github.com/gorse-io/gorse/pull/934,sampled
+2,1024,data: fix return error from `AddScores`,https://github.com/gorse-io/gorse/pull/1024,sampled
+3,1043,dashboard: refactor recommendation preview page,https://github.com/gorse-io/gorse/pull/1043,sampled
+4,987,implement factorization machines via deep learning framework,https://github.com/gorse-io/gorse/pull/987,sampled
+5,1037,nn: fix numerical stability of `BCEWithLogits`,https://github.com/gorse-io/gorse/pull/1037,sampled
+6,1079,Add categories filter for `GetLatestItems`,https://github.com/gorse-io/gorse/pull/1079,sampled
+7,1106,Fix zero datetime value on MySQL,https://github.com/gorse-io/gorse/pull/1106,sampled
+8,1103,Remove feedback overwrite support in ClickHouse,https://github.com/gorse-io/gorse/pull/1103,sampled
+9,1091,convert euclidean distance to similarity,https://github.com/gorse-io/gorse/pull/1091,sampled
+10,1080,Remove popular recommender,https://github.com/gorse-io/gorse/pull/1080,sampled
+11,962,floats: implement matrix multiplication,https://github.com/gorse-io/gorse/pull/962,sampled
+12,926,support tag-based item-to-item reommendations,https://github.com/gorse-io/gorse/pull/926,sampled
+13,973,floats: support Accelerate Framework on macOS,https://github.com/gorse-io/gorse/pull/973,sampled
+14,1104,Fix decode empty categories from Redis,https://github.com/gorse-io/gorse/pull/1104,sampled
+15,912,nn: Fix backward dependency,https://github.com/gorse-io/gorse/pull/912,sampled
+16,1124,Add fit and optimize config to `[recommend.ranker]`,https://github.com/gorse-io/gorse/pull/1124,sampled
+17,980,ci: fix CUDA build on ARM64,https://github.com/gorse-io/gorse/pull/980,sampled
+18,1119,Remove unused config,https://github.com/gorse-io/gorse/pull/1119,sampled
+19,1077,implement new multi-way ranker,https://github.com/gorse-io/gorse/pull/1077,sampled
+20,974,floats: support matrix multiplication on CUDA,https://github.com/gorse-io/gorse/pull/974,sampled
+21,1105,Add readiness check endpoint on workers,https://github.com/gorse-io/gorse/pull/1105,sampled
+22,958,floats: add clang and objdump version,https://github.com/gorse-io/gorse/pull/958,sampled
+23,1093,Cache items for workers on demand,https://github.com/gorse-io/gorse/pull/1093,sampled
+24,905,implement item to item recommendation,https://github.com/gorse-io/gorse/pull/905,sampled
+25,933,refactor: remove Bytes(),https://github.com/gorse-io/gorse/pull/933,sampled

@@ -1,0 +1,2539 @@
+[
+ {
+  "additions": 205,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 22,
+  "createdAt": "2025-01-26T03:50:58Z",
+  "deletions": 1325,
+  "files": [
+   {
+    "path": "base/csv.go",
+    "additions": 0,
+    "deletions": 120,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "base/csv_test.go",
+    "additions": 0,
+    "deletions": 67,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "base/search/bruteforce.go",
+    "additions": 0,
+    "deletions": 102,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "base/search/hnsw.go",
+    "additions": 0,
+    "deletions": 474,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "base/search/index.go",
+    "additions": 0,
+    "deletions": 190,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "base/search/index_test.go",
+    "additions": 0,
+    "deletions": 58,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "base/util.go",
+    "additions": 14,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "base/util_test.go",
+    "additions": 6,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/ann/ann.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/ann/ann_test.go",
+    "additions": 4,
+    "deletions": 8,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/ann/bruteforce.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/ann/hnsw.go",
+    "additions": 7,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.go",
+    "additions": 0,
+    "deletions": 16,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config_test.go",
+    "additions": 0,
+    "deletions": 23,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.mod",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/cf.go",
+    "additions": 67,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "logics/cf_test.go",
+    "additions": 2,
+    "deletions": 24,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "logics/item_to_item.go",
+    "additions": 4,
+    "deletions": 20,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/user_to_user.go",
+    "additions": 4,
+    "deletions": 16,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest.go",
+    "additions": 6,
+    "deletions": 8,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker.go",
+    "additions": 65,
+    "deletions": 117,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker_test.go",
+    "additions": 22,
+    "deletions": 76,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-01-26T06:31:50Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 934,
+  "title": "enable HNSW index for matrix factorization by default",
+  "url": "https://github.com/gorse-io/gorse/pull/934",
+  "paths": [
+   "base/csv.go",
+   "base/csv_test.go",
+   "base/search/bruteforce.go",
+   "base/search/hnsw.go",
+   "base/search/index.go",
+   "base/search/index_test.go",
+   "base/util.go",
+   "base/util_test.go",
+   "common/ann/ann.go",
+   "common/ann/ann_test.go",
+   "common/ann/bruteforce.go",
+   "common/ann/hnsw.go",
+   "config/config.go",
+   "config/config_test.go",
+   "go.mod",
+   "logics/cf.go",
+   "logics/cf_test.go",
+   "logics/item_to_item.go",
+   "logics/user_to_user.go",
+   "master/rest.go",
+   "worker/worker.go",
+   "worker/worker_test.go"
+  ]
+ },
+ {
+  "additions": 3,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 1,
+  "createdAt": "2025-07-20T05:09:04Z",
+  "deletions": 3,
+  "files": [
+   {
+    "path": "storage/cache/sql.go",
+    "additions": 3,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-07-20T05:13:58Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1024,
+  "title": "data: fix return error from `AddScores`",
+  "url": "https://github.com/gorse-io/gorse/pull/1024",
+  "paths": [
+   "storage/cache/sql.go"
+  ]
+ },
+ {
+  "additions": 49,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 6,
+  "createdAt": "2025-08-17T02:08:26Z",
+  "deletions": 16,
+  "files": [
+   {
+    "path": "go.mod",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.sum",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest.go",
+    "additions": 41,
+    "deletions": 12,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest_test.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 2,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/database.go",
+    "additions": 2,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-08-17T05:20:53Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1043,
+  "title": "dashboard: refactor recommendation preview page",
+  "url": "https://github.com/gorse-io/gorse/pull/1043",
+  "paths": [
+   "go.mod",
+   "go.sum",
+   "master/rest.go",
+   "master/rest_test.go",
+   "master/tasks.go",
+   "storage/cache/database.go"
+  ]
+ },
+ {
+  "additions": 619,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 6,
+  "createdAt": "2025-05-04T02:45:27Z",
+  "deletions": 81,
+  "files": [
+   {
+    "path": "common/nn/layers.go",
+    "additions": 7,
+    "deletions": 23,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/nn/nn_test.go",
+    "additions": 4,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/nn/optimizers.go",
+    "additions": 16,
+    "deletions": 11,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/click/model.go",
+    "additions": 307,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/click/model.py",
+    "additions": 207,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "model/click/model_test.go",
+    "additions": 78,
+    "deletions": 43,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-05-05T06:13:26Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 987,
+  "title": "implement factorization machines via deep learning framework",
+  "url": "https://github.com/gorse-io/gorse/pull/987",
+  "paths": [
+   "common/nn/layers.go",
+   "common/nn/nn_test.go",
+   "common/nn/optimizers.go",
+   "model/click/model.go",
+   "model/click/model.py",
+   "model/click/model_test.go"
+  ]
+ },
+ {
+  "additions": 148,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 14,
+  "createdAt": "2025-08-11T13:09:46Z",
+  "deletions": 491,
+  "files": [
+   {
+    "path": "common/nn/functions.go",
+    "additions": 35,
+    "deletions": 14,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/nn/op.go",
+    "additions": 28,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/nn/op_test.go",
+    "additions": 16,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/settings.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/master.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rpc_test.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 8,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/ctr/evaluator.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/ctr/model.go",
+    "additions": 37,
+    "deletions": 453,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/ctr/model_test.go",
+    "additions": 3,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/ctr/search.go",
+    "additions": 7,
+    "deletions": 7,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/database.go",
+    "additions": 1,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker.go",
+    "additions": 3,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker_test.go",
+    "additions": 4,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-08-15T13:55:12Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1037,
+  "title": "nn: fix numerical stability of `BCEWithLogits`",
+  "url": "https://github.com/gorse-io/gorse/pull/1037",
+  "paths": [
+   "common/nn/functions.go",
+   "common/nn/op.go",
+   "common/nn/op_test.go",
+   "config/settings.go",
+   "master/master.go",
+   "master/rpc_test.go",
+   "master/tasks.go",
+   "model/ctr/evaluator.go",
+   "model/ctr/model.go",
+   "model/ctr/model_test.go",
+   "model/ctr/search.go",
+   "storage/cache/database.go",
+   "worker/worker.go",
+   "worker/worker_test.go"
+  ]
+ },
+ {
+  "additions": 86,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 10,
+  "createdAt": "2025-10-24T14:28:47Z",
+  "deletions": 52,
+  "files": [
+   {
+    "path": "protocol/data_store.pb.go",
+    "additions": 13,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "protocol/data_store.proto",
+    "additions": 1,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/sql.go",
+    "additions": 0,
+    "deletions": 41,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/database.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/database_test.go",
+    "additions": 4,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/mongodb.go",
+    "additions": 6,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/no_database.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/proxy.go",
+    "additions": 3,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/sql.go",
+    "additions": 15,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/scheme.go",
+    "additions": 42,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-10-24T14:41:46Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1079,
+  "title": "Add categories filter for `GetLatestItems`",
+  "url": "https://github.com/gorse-io/gorse/pull/1079",
+  "paths": [
+   "protocol/data_store.pb.go",
+   "protocol/data_store.proto",
+   "storage/cache/sql.go",
+   "storage/data/database.go",
+   "storage/data/database_test.go",
+   "storage/data/mongodb.go",
+   "storage/data/no_database.go",
+   "storage/data/proxy.go",
+   "storage/data/sql.go",
+   "storage/scheme.go"
+  ]
+ },
+ {
+  "additions": 3,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 1,
+  "createdAt": "2025-11-22T03:34:16Z",
+  "deletions": 2,
+  "files": [
+   {
+    "path": "master/tasks.go",
+    "additions": 3,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-11-22T03:39:46Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1106,
+  "title": "Fix zero datetime value on MySQL",
+  "url": "https://github.com/gorse-io/gorse/pull/1106",
+  "paths": [
+   "master/tasks.go"
+  ]
+ },
+ {
+  "additions": 26,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 12,
+  "createdAt": "2025-11-21T06:12:40Z",
+  "deletions": 49,
+  "files": [
+   {
+    "path": ".devcontainer/devcontainer.json",
+    "additions": 1,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": ".github/workflows/build_test.yml",
+    "additions": 8,
+    "deletions": 9,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "client/docker-compose.yml.j2",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.mod",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.sum",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/database.go",
+    "additions": 1,
+    "deletions": 11,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/database.go",
+    "additions": 1,
+    "deletions": 12,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/database_test.go",
+    "additions": 5,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/sql.go",
+    "additions": 0,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/docker-compose.yml",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/scheme.go",
+    "additions": 2,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-11-21T12:31:33Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1103,
+  "title": "Remove feedback overwrite support in ClickHouse",
+  "url": "https://github.com/gorse-io/gorse/pull/1103",
+  "paths": [
+   ".devcontainer/devcontainer.json",
+   ".github/workflows/build_test.yml",
+   "client/docker-compose.yml.j2",
+   "go.mod",
+   "go.sum",
+   "master/rest.go",
+   "storage/cache/database.go",
+   "storage/data/database.go",
+   "storage/data/database_test.go",
+   "storage/data/sql.go",
+   "storage/docker-compose.yml",
+   "storage/scheme.go"
+  ]
+ },
+ {
+  "additions": 11,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 7,
+  "createdAt": "2025-11-09T08:23:40Z",
+  "deletions": 16,
+  "files": [
+   {
+    "path": "go.mod",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.sum",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/cf.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/item_to_item.go",
+    "additions": 4,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/user_to_user.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker.go",
+    "additions": 1,
+    "deletions": 7,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker_test.go",
+    "additions": 1,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-11-09T08:35:47Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1091,
+  "title": "convert euclidean distance to similarity",
+  "url": "https://github.com/gorse-io/gorse/pull/1091",
+  "paths": [
+   "go.mod",
+   "go.sum",
+   "logics/cf.go",
+   "logics/item_to_item.go",
+   "logics/user_to_user.go",
+   "worker/worker.go",
+   "worker/worker_test.go"
+  ]
+ },
+ {
+  "additions": 136,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 19,
+  "createdAt": "2025-10-25T04:21:45Z",
+  "deletions": 798,
+  "files": [
+   {
+    "path": "client/client_test.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.go",
+    "additions": 1,
+    "deletions": 18,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.toml",
+    "additions": 4,
+    "deletions": 11,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config_test.go",
+    "additions": 3,
+    "deletions": 29,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/non_personalized.go",
+    "additions": 0,
+    "deletions": 20,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/non_personalized_test.go",
+    "additions": 22,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest.go",
+    "additions": 0,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest_test.go",
+    "additions": 5,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 2,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks_test.go",
+    "additions": 16,
+    "deletions": 58,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "server/bench_test.go",
+    "additions": 16,
+    "deletions": 16,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "server/rest.go",
+    "additions": 23,
+    "deletions": 87,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "server/rest_test.go",
+    "additions": 13,
+    "deletions": 211,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/database.go",
+    "additions": 0,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/database_test.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/mongodb.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/data/sql.go",
+    "additions": 2,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker.go",
+    "additions": 10,
+    "deletions": 36,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker_test.go",
+    "additions": 16,
+    "deletions": 289,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-10-25T05:39:38Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1080,
+  "title": "Remove popular recommender",
+  "url": "https://github.com/gorse-io/gorse/pull/1080",
+  "paths": [
+   "client/client_test.go",
+   "config/config.go",
+   "config/config.toml",
+   "config/config_test.go",
+   "logics/non_personalized.go",
+   "logics/non_personalized_test.go",
+   "master/rest.go",
+   "master/rest_test.go",
+   "master/tasks.go",
+   "master/tasks_test.go",
+   "server/bench_test.go",
+   "server/rest.go",
+   "server/rest_test.go",
+   "storage/cache/database.go",
+   "storage/data/database_test.go",
+   "storage/data/mongodb.go",
+   "storage/data/sql.go",
+   "worker/worker.go",
+   "worker/worker_test.go"
+  ]
+ },
+ {
+  "additions": 3246,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 16,
+  "createdAt": "2025-04-04T02:56:45Z",
+  "deletions": 180,
+  "files": [
+   {
+    "path": "common/floats/floats.go",
+    "additions": 39,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_amd64.go",
+    "additions": 13,
+    "deletions": 7,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_amd64_test.go",
+    "additions": 23,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_arm64.go",
+    "additions": 8,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_arm64_test.go",
+    "additions": 23,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_avx.go",
+    "additions": 4,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_avx.s",
+    "additions": 1008,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_avx512.go",
+    "additions": 4,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_avx512.s",
+    "additions": 1185,
+    "deletions": 15,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_neon.go",
+    "additions": 3,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_neon.s",
+    "additions": 723,
+    "deletions": 24,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_test.go",
+    "additions": 50,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/src/floats_avx.c",
+    "additions": 45,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/src/floats_avx512.c",
+    "additions": 45,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/src/floats_neon.c",
+    "additions": 43,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/nn/tensor.go",
+    "additions": 30,
+    "deletions": 130,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-04-08T13:27:50Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 962,
+  "title": "floats: implement matrix multiplication",
+  "url": "https://github.com/gorse-io/gorse/pull/962",
+  "paths": [
+   "common/floats/floats.go",
+   "common/floats/floats_amd64.go",
+   "common/floats/floats_amd64_test.go",
+   "common/floats/floats_arm64.go",
+   "common/floats/floats_arm64_test.go",
+   "common/floats/floats_avx.go",
+   "common/floats/floats_avx.s",
+   "common/floats/floats_avx512.go",
+   "common/floats/floats_avx512.s",
+   "common/floats/floats_neon.go",
+   "common/floats/floats_neon.s",
+   "common/floats/floats_test.go",
+   "common/floats/src/floats_avx.c",
+   "common/floats/src/floats_avx512.c",
+   "common/floats/src/floats_neon.c",
+   "common/nn/tensor.go"
+  ]
+ },
+ {
+  "additions": 500,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 10,
+  "createdAt": "2025-01-18T12:47:55Z",
+  "deletions": 183,
+  "files": [
+   {
+    "path": "config/config.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "dataset/dataset.go",
+    "additions": 30,
+    "deletions": 7,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "dataset/dataset_test.go",
+    "additions": 58,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "dataset/dict.go",
+    "additions": 58,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "dataset/dict_test.go",
+    "additions": 35,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "go.mod",
+    "additions": 31,
+    "deletions": 28,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.sum",
+    "additions": 70,
+    "deletions": 111,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/item_to_item.go",
+    "additions": 173,
+    "deletions": 26,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/item_to_item_test.go",
+    "additions": 42,
+    "deletions": 7,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-01-19T02:47:52Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 926,
+  "title": "support tag-based item-to-item reommendations",
+  "url": "https://github.com/gorse-io/gorse/pull/926",
+  "paths": [
+   "config/config.go",
+   "dataset/dataset.go",
+   "dataset/dataset_test.go",
+   "dataset/dict.go",
+   "dataset/dict_test.go",
+   "go.mod",
+   "go.sum",
+   "logics/item_to_item.go",
+   "logics/item_to_item_test.go",
+   "master/tasks.go"
+  ]
+ },
+ {
+  "additions": 169,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 6,
+  "createdAt": "2025-04-18T00:29:13Z",
+  "deletions": 37,
+  "files": [
+   {
+    "path": ".github/workflows/build_release.yml",
+    "additions": 37,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/blas/blas_darwin_arm64.go",
+    "additions": 41,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/floats/floats.go",
+    "additions": 0,
+    "deletions": 32,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats_arm64.go",
+    "additions": 5,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/mm.go",
+    "additions": 49,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/floats/mm_darwin_arm64.go",
+    "additions": 37,
+    "deletions": 0,
+    "changeType": "ADDED"
+   }
+  ],
+  "mergedAt": "2025-04-18T15:08:46Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 973,
+  "title": "floats: support Accelerate Framework on macOS",
+  "url": "https://github.com/gorse-io/gorse/pull/973",
+  "paths": [
+   ".github/workflows/build_release.yml",
+   "common/blas/blas_darwin_arm64.go",
+   "common/floats/floats.go",
+   "common/floats/floats_arm64.go",
+   "common/floats/mm.go",
+   "common/floats/mm_darwin_arm64.go"
+  ]
+ },
+ {
+  "additions": 15,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "Fix #1102",
+  "changedFiles": 2,
+  "createdAt": "2025-11-21T13:18:24Z",
+  "deletions": 2,
+  "files": [
+   {
+    "path": "storage/cache/redis.go",
+    "additions": 3,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/redis_test.go",
+    "additions": 12,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-11-21T13:23:56Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1104,
+  "title": "Fix decode empty categories from Redis",
+  "url": "https://github.com/gorse-io/gorse/pull/1104",
+  "paths": [
+   "storage/cache/redis.go",
+   "storage/cache/redis_test.go"
+  ]
+ },
+ {
+  "additions": 72,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 3,
+  "createdAt": "2025-01-02T13:01:10Z",
+  "deletions": 5,
+  "files": [
+   {
+    "path": "common/nn/op.go",
+    "additions": 44,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/nn/op_test.go",
+    "additions": 16,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/nn/tensor.go",
+    "additions": 12,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-01-02T13:18:44Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 912,
+  "title": "nn: Fix backward dependency",
+  "url": "https://github.com/gorse-io/gorse/pull/912",
+  "paths": [
+   "common/nn/op.go",
+   "common/nn/op_test.go",
+   "common/nn/tensor.go"
+  ]
+ },
+ {
+  "additions": 53,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 8,
+  "createdAt": "2025-12-11T09:05:52Z",
+  "deletions": 31,
+  "files": [
+   {
+    "path": "cmd/gorse-worker/main.go",
+    "additions": 4,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.go",
+    "additions": 20,
+    "deletions": 11,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.toml",
+    "additions": 13,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config_test.go",
+    "additions": 7,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/master.go",
+    "additions": 2,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/pipeline.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker.go",
+    "additions": 4,
+    "deletions": 9,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-12-11T09:22:14Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1124,
+  "title": "Add fit and optimize config to `[recommend.ranker]`",
+  "url": "https://github.com/gorse-io/gorse/pull/1124",
+  "paths": [
+   "cmd/gorse-worker/main.go",
+   "config/config.go",
+   "config/config.toml",
+   "config/config_test.go",
+   "master/master.go",
+   "master/tasks.go",
+   "worker/pipeline.go",
+   "worker/worker.go"
+  ]
+ },
+ {
+  "additions": 2,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 1,
+  "createdAt": "2025-04-23T14:09:11Z",
+  "deletions": 1,
+  "files": [
+   {
+    "path": "common/floats/floats_arm64.go",
+    "additions": 2,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-04-23T14:22:28Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 980,
+  "title": "ci: fix CUDA build on ARM64",
+  "url": "https://github.com/gorse-io/gorse/pull/980",
+  "paths": [
+   "common/floats/floats_arm64.go"
+  ]
+ },
+ {
+  "additions": 57,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 10,
+  "createdAt": "2025-12-06T08:27:21Z",
+  "deletions": 112,
+  "files": [
+   {
+    "path": "client/config.toml",
+    "additions": 8,
+    "deletions": 21,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.go",
+    "additions": 13,
+    "deletions": 14,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.toml",
+    "additions": 10,
+    "deletions": 21,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config_test.go",
+    "additions": 4,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/master.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/metrics.go",
+    "additions": 0,
+    "deletions": 10,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest.go",
+    "additions": 16,
+    "deletions": 29,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 5,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/database.go",
+    "additions": 0,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/metrics.go",
+    "additions": 0,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-12-06T08:41:01Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1119,
+  "title": "Remove unused config",
+  "url": "https://github.com/gorse-io/gorse/pull/1119",
+  "paths": [
+   "client/config.toml",
+   "config/config.go",
+   "config/config.toml",
+   "config/config_test.go",
+   "master/master.go",
+   "master/metrics.go",
+   "master/rest.go",
+   "master/tasks.go",
+   "storage/cache/database.go",
+   "worker/metrics.go"
+  ]
+ },
+ {
+  "additions": 1546,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 25,
+  "createdAt": "2025-10-18T08:18:40Z",
+  "deletions": 1487,
+  "files": [
+   {
+    "path": "README.md",
+    "additions": 0,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "cmd/gorse-in-one/main.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "cmd/gorse-master/main.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/heap/filter.go",
+    "additions": 14,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/heap/filter_test.go",
+    "additions": 22,
+    "deletions": 13,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.go",
+    "additions": 139,
+    "deletions": 139,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.toml",
+    "additions": 10,
+    "deletions": 19,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config_test.go",
+    "additions": 142,
+    "deletions": 97,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.mod",
+    "additions": 38,
+    "deletions": 39,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.sum",
+    "additions": 96,
+    "deletions": 90,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/non_personalized.go",
+    "additions": 7,
+    "deletions": 7,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/recommend.go",
+    "additions": 291,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "logics/recommend_test.go",
+    "additions": 212,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "master/master.go",
+    "additions": 0,
+    "deletions": 6,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest.go",
+    "additions": 21,
+    "deletions": 51,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest_test.go",
+    "additions": 32,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 6,
+    "deletions": 6,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks_test.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/cf/evaluator.go",
+    "additions": 3,
+    "deletions": 8,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "server/bench_test.go",
+    "additions": 3,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "server/rest.go",
+    "additions": 21,
+    "deletions": 291,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "server/rest_test.go",
+    "additions": 147,
+    "deletions": 109,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/database.go",
+    "additions": 0,
+    "deletions": 41,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker.go",
+    "additions": 140,
+    "deletions": 443,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker_test.go",
+    "additions": 198,
+    "deletions": 111,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-11-06T13:27:07Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1077,
+  "title": "implement new multi-way ranker",
+  "url": "https://github.com/gorse-io/gorse/pull/1077",
+  "paths": [
+   "README.md",
+   "cmd/gorse-in-one/main.go",
+   "cmd/gorse-master/main.go",
+   "common/heap/filter.go",
+   "common/heap/filter_test.go",
+   "config/config.go",
+   "config/config.toml",
+   "config/config_test.go",
+   "go.mod",
+   "go.sum",
+   "logics/non_personalized.go",
+   "logics/recommend.go",
+   "logics/recommend_test.go",
+   "master/master.go",
+   "master/rest.go",
+   "master/rest_test.go",
+   "master/tasks.go",
+   "master/tasks_test.go",
+   "model/cf/evaluator.go",
+   "server/bench_test.go",
+   "server/rest.go",
+   "server/rest_test.go",
+   "storage/cache/database.go",
+   "worker/worker.go",
+   "worker/worker_test.go"
+  ]
+ },
+ {
+  "additions": 588,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 9,
+  "createdAt": "2025-04-19T09:08:32Z",
+  "deletions": 3,
+  "files": [
+   {
+    "path": "common/blas/blas_cuda.go",
+    "additions": 481,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/blas/blas_darwin_arm64.go",
+    "additions": 2,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/blas/cublas/.gitignore",
+    "additions": 5,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/blas/cublas/Makefile",
+    "additions": 20,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/blas/cublas/cublas_sgemm.h",
+    "additions": 29,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/floats/floats_amd64.go",
+    "additions": 5,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/mm.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/mm_cuda.go",
+    "additions": 43,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/floats/mm_darwin_arm64.go",
+    "additions": 2,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-04-19T09:24:22Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 974,
+  "title": "floats: support matrix multiplication on CUDA",
+  "url": "https://github.com/gorse-io/gorse/pull/974",
+  "paths": [
+   "common/blas/blas_cuda.go",
+   "common/blas/blas_darwin_arm64.go",
+   "common/blas/cublas/.gitignore",
+   "common/blas/cublas/Makefile",
+   "common/blas/cublas/cublas_sgemm.h",
+   "common/floats/floats_amd64.go",
+   "common/floats/mm.go",
+   "common/floats/mm_cuda.go",
+   "common/floats/mm_darwin_arm64.go"
+  ]
+ },
+ {
+  "additions": 34,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 2,
+  "createdAt": "2025-11-22T01:39:03Z",
+  "deletions": 2,
+  "files": [
+   {
+    "path": "worker/worker.go",
+    "additions": 17,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker_test.go",
+    "additions": 17,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-11-22T01:44:56Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1105,
+  "title": "Add readiness check endpoint on workers",
+  "url": "https://github.com/gorse-io/gorse/pull/1105",
+  "paths": [
+   "worker/worker.go",
+   "worker/worker_test.go"
+  ]
+ },
+ {
+  "additions": 481,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 34,
+  "createdAt": "2025-03-26T14:21:40Z",
+  "deletions": 596,
+  "files": [
+   {
+    "path": "base/floats/floats_amd64_test.go",
+    "additions": 0,
+    "deletions": 274,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "common/ann/ann_test.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/floats/floats.go",
+    "additions": 6,
+    "deletions": 6,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_amd64.go",
+    "additions": 65,
+    "deletions": 58,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_amd64_test.go",
+    "additions": 26,
+    "deletions": 69,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_arm64.go",
+    "additions": 35,
+    "deletions": 25,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_arm64_test.go",
+    "additions": 139,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/floats/floats_avx.go",
+    "additions": 5,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_avx.s",
+    "additions": 5,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_avx512.go",
+    "additions": 5,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_avx512.s",
+    "additions": 9,
+    "deletions": 4,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_neon.go",
+    "additions": 5,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_neon.s",
+    "additions": 81,
+    "deletions": 114,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_noasm.go",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/floats_test.go",
+    "additions": 83,
+    "deletions": 12,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/.gitignore",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/Makefile",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/floats_avx.c",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/floats_avx512.c",
+    "additions": 4,
+    "deletions": 4,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/floats_neon.c",
+    "additions": 2,
+    "deletions": 19,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/floats_sve2.c",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/floats_test.c",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/munit.c",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/floats/src/munit.h",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/nn/tensor.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/cf.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/item_to_item.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/item_to_item_test.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/user_to_user.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/cf/evaluator.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/cf/model.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/cf/model_test.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/click/deepfm.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/click/model.go",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-03-28T12:09:07Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 958,
+  "title": "floats: add clang and objdump version",
+  "url": "https://github.com/gorse-io/gorse/pull/958",
+  "paths": [
+   "base/floats/floats_amd64_test.go",
+   "common/ann/ann_test.go",
+   "common/floats/floats.go",
+   "common/floats/floats_amd64.go",
+   "common/floats/floats_amd64_test.go",
+   "common/floats/floats_arm64.go",
+   "common/floats/floats_arm64_test.go",
+   "common/floats/floats_avx.go",
+   "common/floats/floats_avx.s",
+   "common/floats/floats_avx512.go",
+   "common/floats/floats_avx512.s",
+   "common/floats/floats_neon.go",
+   "common/floats/floats_neon.s",
+   "common/floats/floats_noasm.go",
+   "common/floats/floats_test.go",
+   "common/floats/src/.gitignore",
+   "common/floats/src/Makefile",
+   "common/floats/src/floats_avx.c",
+   "common/floats/src/floats_avx512.c",
+   "common/floats/src/floats_neon.c",
+   "common/floats/src/floats_sve2.c",
+   "common/floats/src/floats_test.c",
+   "common/floats/src/munit.c",
+   "common/floats/src/munit.h",
+   "common/nn/tensor.go",
+   "logics/cf.go",
+   "logics/item_to_item.go",
+   "logics/item_to_item_test.go",
+   "logics/user_to_user.go",
+   "model/cf/evaluator.go",
+   "model/cf/model.go",
+   "model/cf/model_test.go",
+   "model/click/deepfm.go",
+   "model/click/model.go"
+  ]
+ },
+ {
+  "additions": 156,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 3,
+  "createdAt": "2025-11-13T14:56:27Z",
+  "deletions": 91,
+  "files": [
+   {
+    "path": "worker/pipeline.go",
+    "additions": 77,
+    "deletions": 87,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/pipeline_test.go",
+    "additions": 70,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "worker/worker_test.go",
+    "additions": 9,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-11-13T16:05:23Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 1093,
+  "title": "Cache items for workers on demand",
+  "url": "https://github.com/gorse-io/gorse/pull/1093",
+  "paths": [
+   "worker/pipeline.go",
+   "worker/pipeline_test.go",
+   "worker/worker_test.go"
+  ]
+ },
+ {
+  "additions": 670,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 21,
+  "createdAt": "2024-12-23T15:39:11Z",
+  "deletions": 80,
+  "files": [
+   {
+    "path": "common/ann/ann.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/ann/ann_test.go",
+    "additions": 90,
+    "deletions": 7,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/ann/bruteforce.go",
+    "additions": 6,
+    "deletions": 13,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/ann/hnsw.go",
+    "additions": 6,
+    "deletions": 14,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "common/dataset/dataset_test.go",
+    "additions": 0,
+    "deletions": 14,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "common/datautil/datautil.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/datautil/datautil_test.go",
+    "additions": 28,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "common/nn/nn_test.go",
+    "additions": 3,
+    "deletions": 3,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config.go",
+    "additions": 15,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "config/config_test.go",
+    "additions": 18,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "dataset/dataset.go",
+    "additions": 81,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "dataset/dataset_test.go",
+    "additions": 49,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "go.mod",
+    "additions": 1,
+    "deletions": 1,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "go.sum",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "logics/item_to_item.go",
+    "additions": 109,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "logics/item_to_item_test.go",
+    "additions": 104,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 117,
+    "deletions": 12,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks_test.go",
+    "additions": 6,
+    "deletions": 6,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "server/rest.go",
+    "additions": 18,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "server/rest_test.go",
+    "additions": 1,
+    "deletions": 0,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "storage/cache/database.go",
+    "additions": 12,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-01-18T04:27:02Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 905,
+  "title": "implement item to item recommendation",
+  "url": "https://github.com/gorse-io/gorse/pull/905",
+  "paths": [
+   "common/ann/ann.go",
+   "common/ann/ann_test.go",
+   "common/ann/bruteforce.go",
+   "common/ann/hnsw.go",
+   "common/dataset/dataset_test.go",
+   "common/datautil/datautil.go",
+   "common/datautil/datautil_test.go",
+   "common/nn/nn_test.go",
+   "config/config.go",
+   "config/config_test.go",
+   "dataset/dataset.go",
+   "dataset/dataset_test.go",
+   "go.mod",
+   "go.sum",
+   "logics/item_to_item.go",
+   "logics/item_to_item_test.go",
+   "master/tasks.go",
+   "master/tasks_test.go",
+   "server/rest.go",
+   "server/rest_test.go",
+   "storage/cache/database.go"
+  ]
+ },
+ {
+  "additions": 95,
+  "author": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "body": "",
+  "changedFiles": 18,
+  "createdAt": "2025-01-25T13:09:53Z",
+  "deletions": 243,
+  "files": [
+   {
+    "path": "base/array.go",
+    "additions": 0,
+    "deletions": 15,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "base/array_test.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "base/encoding/encoding.go",
+    "additions": 0,
+    "deletions": 37,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "base/encoding/encoding_test.go",
+    "additions": 2,
+    "deletions": 35,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "base/index.go",
+    "additions": 5,
+    "deletions": 30,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "base/index_test.go",
+    "additions": 2,
+    "deletions": 5,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "base/sizeof/size_test.go",
+    "additions": 0,
+    "deletions": 34,
+    "changeType": "DELETED"
+   },
+   {
+    "path": "common/sizeof/size.go",
+    "additions": 0,
+    "deletions": 0,
+    "changeType": "RENAMED"
+   },
+   {
+    "path": "common/sizeof/size_test.go",
+    "additions": 64,
+    "deletions": 0,
+    "changeType": "ADDED"
+   },
+   {
+    "path": "master/master.go",
+    "additions": 2,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/rest.go",
+    "additions": 5,
+    "deletions": 2,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "master/tasks.go",
+    "additions": 4,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/ranking/data.go",
+    "additions": 0,
+    "deletions": 23,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/ranking/evaluator_test.go",
+    "additions": 0,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/ranking/model.go",
+    "additions": 0,
+    "deletions": 11,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "model/ranking/search_test.go",
+    "additions": 0,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker.go",
+    "additions": 9,
+    "deletions": 31,
+    "changeType": "MODIFIED"
+   },
+   {
+    "path": "worker/worker_test.go",
+    "additions": 0,
+    "deletions": 4,
+    "changeType": "MODIFIED"
+   }
+  ],
+  "mergedAt": "2025-01-25T14:14:35Z",
+  "mergedBy": {
+   "id": "MDQ6VXNlcjkwMzAxMjA=",
+   "is_bot": false,
+   "login": "zhenghaoz",
+   "name": ""
+  },
+  "number": 933,
+  "title": "refactor: remove Bytes()",
+  "url": "https://github.com/gorse-io/gorse/pull/933",
+  "paths": [
+   "base/array.go",
+   "base/array_test.go",
+   "base/encoding/encoding.go",
+   "base/encoding/encoding_test.go",
+   "base/index.go",
+   "base/index_test.go",
+   "base/sizeof/size_test.go",
+   "common/sizeof/size.go",
+   "common/sizeof/size_test.go",
+   "master/master.go",
+   "master/rest.go",
+   "master/tasks.go",
+   "model/ranking/data.go",
+   "model/ranking/evaluator_test.go",
+   "model/ranking/model.go",
+   "model/ranking/search_test.go",
+   "worker/worker.go",
+   "worker/worker_test.go"
+  ]
+ }
+]

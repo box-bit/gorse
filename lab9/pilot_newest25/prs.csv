@@ -1,0 +1,28 @@
+pr,url,title,description,label,integration_hours,changed_lines,complete_files,production_files,test_files,production_paths,test_paths
+1128,https://github.com/gorse-io/gorse/pull/1128,worker: fix blob client init,,non-ML,0.09055555555555556,2,1,1,0,worker/worker.go,
+1127,https://github.com/gorse-io/gorse/pull/1127,implement LLM ranker,,ML,7.908611111111111,600,1,7,4,common/parallel/parallel.go; config/config.go; logics/chat.go; logics/item_to_item.go; master/tasks.go; worker/pipeline.go; worker/worker.go,common/parallel/parallel_test.go; logics/chat_test.go; logics/item_to_item_test.go; worker/worker_test.go
+1126,https://github.com/gorse-io/gorse/pull/1126,docs: replace images with links,,,0.5011111111111111,58,1,0,0,,
+1125,https://github.com/gorse-io/gorse/pull/1125,implement new online evaluator,,ML,38.548611111111114,309,1,4,3,master/metrics.go; master/rest.go; master/tasks.go; storage/cache/database.go,master/metrics_test.go; master/rest_test.go; master/tasks_test.go
+1124,https://github.com/gorse-io/gorse/pull/1124,Add fit and optimize config to `[recommend.ranker]`,,ML,0.2727777777777778,84,1,6,1,cmd/gorse-worker/main.go; config/config.go; master/master.go; master/tasks.go; worker/pipeline.go; worker/worker.go,config/config_test.go
+1123,https://github.com/gorse-io/gorse/pull/1123,blob: support Google Cloud Storage,,non-ML,1.3841666666666668,396,1,4,1,config/config.go; master/master.go; storage/blob/gcs.go; worker/worker.go,storage/blob/gcs_test.go
+1122,https://github.com/gorse-io/gorse/pull/1122,database: implement factory pattern register,,non-ML,0.08583333333333333,600,1,7,0,storage/cache/database.go; storage/cache/mongodb.go; storage/cache/redis.go; storage/cache/sql.go; storage/data/database.go; storage/data/mongodb.go; storage/data/sql.go,
+1121,https://github.com/gorse-io/gorse/pull/1121,Remove RESTful API benchmark,,,0.10527777777777778,1328,1,0,1,,server/bench_test.go
+1120,https://github.com/gorse-io/gorse/pull/1120,"config: add ranker type ""none""",,ML,0.21388888888888888,82,1,2,1,config/config.go; worker/pipeline.go,worker/worker_test.go
+1119,https://github.com/gorse-io/gorse/pull/1119,Remove unused config,,non-ML,0.22777777777777777,169,1,7,1,config/config.go; master/master.go; master/metrics.go; master/rest.go; master/tasks.go; storage/cache/database.go; worker/metrics.go,config/config_test.go
+1118,https://github.com/gorse-io/gorse/pull/1118,Add RESTful API deprecated notification,,non-ML,0.15861111111111112,182,1,1,1,server/rest.go,server/rest_test.go
+1117,https://github.com/gorse-io/gorse/pull/1117,FIX: Correct the link to official docs in README,"Closes #1116
+
+This PR removes the `master` path component of the link to official docs in README.",,0.13444444444444445,2,1,0,0,,
+1115,https://github.com/gorse-io/gorse/pull/1115,Add config json schema API,,non-ML,0.6705555555555556,34,1,1,1,master/rest.go,master/rest_test.go
+1114,https://github.com/gorse-io/gorse/pull/1114,Add last updated timestamp to feedback,,non-ML,0.09472222222222222,784,1,11,2,protocol/cache_store.pb.go; protocol/cache_store_grpc.pb.go; protocol/data_store.pb.go; protocol/data_store_grpc.pb.go; protocol/encoding.pb.go; protocol/protocol.pb.go; protocol/protocol_grpc.pb.go; storage/data/database.go; storage/data/mongodb.go; storage/data/proxy.go; storage/data/sql.go,server/rest_test.go; storage/data/database_test.go
+1111,https://github.com/gorse-io/gorse/pull/1111,Replace Swagger UI assets,,non-ML,0.22194444444444444,204,1,2,0,server/rest.go; server/swagger.go,
+1110,https://github.com/gorse-io/gorse/pull/1110,Fix GET user neighbors APIs,,non-ML,0.10166666666666667,54,1,1,1,server/rest.go,server/rest_test.go
+1108,https://github.com/gorse-io/gorse/pull/1108,Fix typo of return type in API docs,,non-ML,0.5061111111111111,8,1,1,0,server/rest.go,
+1107,https://github.com/gorse-io/gorse/pull/1107,ci: wait for recommendations,,,1.3477777777777777,194,1,0,1,,client/client_test.go
+1106,https://github.com/gorse-io/gorse/pull/1106,Fix zero datetime value on MySQL,,non-ML,0.09166666666666666,5,1,1,0,master/tasks.go,
+1105,https://github.com/gorse-io/gorse/pull/1105,Add readiness check endpoint on workers,,non-ML,0.09805555555555556,36,1,1,1,worker/worker.go,worker/worker_test.go
+1104,https://github.com/gorse-io/gorse/pull/1104,Fix decode empty categories from Redis,Fix #1102,non-ML,0.09222222222222222,17,1,1,1,storage/cache/redis.go,storage/cache/redis_test.go
+1103,https://github.com/gorse-io/gorse/pull/1103,Remove feedback overwrite support in ClickHouse,,non-ML,6.314722222222223,75,1,5,1,master/rest.go; storage/cache/database.go; storage/data/database.go; storage/data/sql.go; storage/scheme.go,storage/data/database_test.go
+1101,https://github.com/gorse-io/gorse/pull/1101,ci: use ml-100k for integrate tests,,uncertain,25.947777777777777,617,1,1,1,cmd/gorse-in-one/main.go,client/client_test.go
+1100,https://github.com/gorse-io/gorse/pull/1100,Load playground data from binary dump,,uncertain,4.305,573,1,5,1,cmd/gorse-in-one/main.go; cmd/gorse-master/main.go; cmd/gorse-worker/main.go; config/config.go; master/rest.go,config/config_test.go
+1099,https://github.com/gorse-io/gorse/pull/1099,ci: add `buildkitd-config-inline`,,,0.16555555555555557,8,1,0,0,,

@@ -1,0 +1,5 @@
+label,prs,with_tests,median_hours,iqr_hours,median_changed_lines,cochange_pct
+ML,8,8,8.3,0.3-44.8,661.0,100.0
+non-ML,10,8,0.2,0.1-1.1,70.0,80.0
+mixed,2,2,231.2,116.3-346.2,1983.5,100.0
+uncertain,5,2,14.7,0.3-45.8,591.0,40.0
