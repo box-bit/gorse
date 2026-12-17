@@ -1,0 +1,77 @@
+{
+  "labels": {
+    "ML": 10,
+    "non-ML": 11,
+    "mixed": 3,
+    "uncertain": 1
+  },
+  "main": {
+    "ML": {
+      "prs": 10,
+      "with_tests": 8,
+      "median_hours": 6.99,
+      "median_size": 133.5
+    },
+    "non-ML": {
+      "prs": 11,
+      "with_tests": 7,
+      "median_hours": 0.86,
+      "median_size": 53
+    },
+    "fisher_p": 0.635,
+    "merge_time_p": 0.342
+  },
+  "unclear_as_ML": {
+    "ML": {
+      "prs": 14,
+      "with_tests": 11,
+      "median_hours": 3.73,
+      "median_size": 109.5
+    },
+    "non-ML": {
+      "prs": 11,
+      "with_tests": 7,
+      "median_hours": 0.86,
+      "median_size": 53
+    },
+    "fisher_p": 0.656,
+    "merge_time_p": 0.262
+  },
+  "unclear_as_nonML": {
+    "ML": {
+      "prs": 10,
+      "with_tests": 8,
+      "median_hours": 6.99,
+      "median_size": 133.5
+    },
+    "non-ML": {
+      "prs": 15,
+      "with_tests": 10,
+      "median_hours": 0.86,
+      "median_size": 90
+    },
+    "fisher_p": 0.659,
+    "merge_time_p": 0.454
+  },
+  "debatable_switched": {
+    "ML": {
+      "prs": 10,
+      "with_tests": 8,
+      "median_hours": 6.99,
+      "median_size": 178.5
+    },
+    "non-ML": {
+      "prs": 12,
+      "with_tests": 8,
+      "median_hours": 1.9,
+      "median_size": 71.0
+    },
+    "fisher_p": 0.646,
+    "merge_time_p": 0.489
+  },
+  "size_vs_merge_time": {
+    "prs": 163,
+    "spearman_rho": 0.348,
+    "p": 0.0
+  }
+}

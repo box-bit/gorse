@@ -1,0 +1,208 @@
+draw,pr,title,result
+1,1385,feat: add decision based ranker,sampled
+2,1145,Delete stale recommendations from cache before setting new ones,sampled
+3,1164,Add embedding benchmark tool,sampled
+4,1387,perf(cache): pipeline HGETALL in Redis ScanScores,sampled
+5,1194,fix: correct mapsstructure typo to mapstructure in struct tags,sampled
+6,1369,refactor: remove unused rc package,sampled
+7,1426,fix(ci): install QEMU directly with APT,left out: no program code changed
+8,1144,"Support disable optimize by set `optimize_period = ""0""`",sampled
+9,1290,feat: add labels to feedback,sampled
+10,1182,Refactor test cases to use context from testing.T,left out: no program code changed
+11,1342,feat(client): add GetTimeseries,sampled
+12,1134,implement Attentional Factorization Machines,sampled
+13,1174,Support Jina reranker API,sampled
+14,1328,feat(data): support item search in ClickHouse,sampled
+15,1203,Fix deadlock in HNSW insert,sampled
+16,1204,chore: apply go fix for modern Go syntax,sampled
+17,1250,Compress embedding vectors in ItemCache to BF16 to save memory,sampled
+18,1379,feat: pass FP16 embeddings to GoMLX,sampled
+19,1277,Add Redis cache client name configuration,sampled
+20,1153,Fix master store server,sampled
+21,1438,fix(floats): reserve 16-byte frame for arm64 veuclidean,sampled
+22,1244,fix: use truncation instead of rounding in ToBF16,sampled
+23,1156,Refactor recommendation configuration: remove hyperparameter optimiza…,sampled
+24,1148,support RecFlow without ranker node,sampled
+25,1197,Add item-to-item recommendation for hidden items,sampled
+26,1368,fix: wait for master background tasks on shutdown,sampled
+27,1151,RecFlow: remove fallback node if no recommenders,sampled
+28,1186,fix: handle negative pg_class.reltuples in PostgreSQL Count functions,not needed: sample is full
+29,1286,Fix charts on dashboard,not needed: sample is full
+30,1288,feat(cli): search items by query,not needed: sample is full
+31,1312,ci: use Redis 8 cluster action,left out: no program code changed
+32,1196,Use millisecond precision for model artifact IDs,not needed: sample is full
+33,1441,Skip unchanged user embeddings using UpdateAt,not needed: sample is full
+34,1149,Add check for empty choices in chat response handling,not needed: sample is full
+35,1376,chore: upgrade GoMLX to v0.28.16,not needed: sample is full
+36,1170,Replace LLM ranker with reranker,not needed: sample is full
+37,1355,feat: return scores from vector queries,not needed: sample is full
+38,1404,feat: retry transient ranker failures,not needed: sample is full
+39,1377,feat: add FP16 conversion helpers,not needed: sample is full
+40,1383,feat(storage): support native FP16 vectors,not needed: sample is full
+41,1382,feat(storage): store dense vectors as FP16,not needed: sample is full
+42,1373,ci: update Redis cluster action address,left out: no program code changed
+43,1191,Fix collation in Postgres and MySQL,not needed: sample is full
+44,1152,Add Azure Blob Storage support with configuration and tests,not needed: sample is full
+45,1344,fix(cli): make installer compatible with sh,left out: no program code changed
+46,1398,support FP16 tensors,not needed: sample is full
+47,1298,test: add riscv64 floats compatibility test,not needed: sample is full
+48,1141,Add MySQL connection pool configuration,not needed: sample is full
+49,1323,feat(data): match any search token,not needed: sample is full
+50,1256,refactor: drop redundant int64 in newrandomgenerator,not needed: sample is full
+51,1205,feat: enhance BatchGetItems with GetOptions,not needed: sample is full
+52,1410,fix(build): pass Windows linker flags through PowerShell,left out: no program code changed
+53,1317,test: skip external database tests without DSN,left out: no program code changed
+54,1392,Add `UpdateAt` to items and users,not needed: sample is full
+55,1245,Implement BF16 euclidean,not needed: sample is full
+56,1437,Migrate random number generation to math/rand/v2,not needed: sample is full
+57,1306,Use vector store for similarity search,not needed: sample is full
+58,1332,feat(data): support item search in ClickHouse,left out: not merged into master
+59,1139,Fix build on ppc64el/s390x/loong64 with OpenBLAS,not needed: sample is full
+60,1408,Move Gorse CLI to gorse-io/cli,not needed: sample is full
+61,1261,feat: add vector quantization configuration,not needed: sample is full
+62,1403,ci: add GitHub Actions lockfile,left out: no program code changed
+63,1143,Validate recommender configuration in Ranker settings,not needed: sample is full
+64,1208,Fix divide by zero in progress calculation,not needed: sample is full
+65,1160,Fix playground database uri,not needed: sample is full
+66,1258,perf: optimize Sqrt function by using math32.Sqrt,not needed: sample is full
+67,1199,Fix build: downgrade `github.com/weaviate/weaviate` to v1.27.0,left out: not merged into master
+68,1268,Add quota limits configuration,not needed: sample is full
+69,1293,fix(master): protect maintenance endpoints with login,not needed: sample is full
+70,1142,Add Postgres connection pool configuration,not needed: sample is full
+71,1301,test: add riscv64 floats compatibility test,left out: not merged into master
+72,1215,Support negative feedback type,not needed: sample is full
+73,1366,fix: require all vector query categories,not needed: sample is full
+74,1340,refactor(client): move admin client,not needed: sample is full
+75,1417,support Milvus and Weaviate connection options,not needed: sample is full
+76,1351,test(nn): stabilize Abs gradient check,left out: not merged into master
+77,1220,feat: integrate vector store into configuration and distribution chain,not needed: sample is full
+78,1335,chore: remove unused workflows,left out: no program code changed
+79,1371,Redact dashboard config secrets,not needed: sample is full
+80,1184,feat: Add DeleteVectors support in vector storage,not needed: sample is full
+81,1350,test(nn): stabilize Abs gradient check,left out: no program code changed
+82,1289,feat: proxy OpenAI chat completions,not needed: sample is full
+83,1399,search items with an embedding index,not needed: sample is full
+84,1299,feat: add loong64 LASX floats,not needed: sample is full
+85,1236,fix(logics): filter hidden and expired items in user-to-user,not needed: sample is full
+86,1238,feat(master): store item embeddings as BF16 in LoadDataFromDatabase,not needed: sample is full
+87,1228,fix: add Redis Cluster prefix validation for `cache_store`,not needed: sample is full
+88,1282,support search items on dashboard,not needed: sample is full
+89,1274,Update README to include MariaDB support,left out: no program code changed
+90,1432,Skip unchanged item embeddings using UpdateAt,not needed: sample is full
+91,1305,Require vector store configuration,not needed: sample is full
+92,1198,remove `gitlab.com/zhenghaoz/sqlite`,left out: no program code changed
+93,1233,fix(timestamp): normalize timestamp handling for different database d…,not needed: sample is full
+94,1412,ci: move Docker build caches to GHCR,left out: no program code changed
+95,1319,refactor(cache): remove unused queue APIs,not needed: sample is full
+96,1257,refactor: drop duplicate NewNormalVector method,not needed: sample is full
+97,1267,fix: remove env object from external script execution,not needed: sample is full
+98,1384,ci: authenticate XLA plugin downloads,left out: no program code changed
+99,1136,support offset and user-id on latest items API,not needed: sample is full
+100,1130,master: restart tasks after data import,not needed: sample is full
+101,1173,Fix Redis `UpdateScores` large-set behavior and make page size configurable,not needed: sample is full
+102,1178,Fix typo in dashboard,left out: no program code changed
+103,1400,fix qdrant category filtering,not needed: sample is full
+104,1219,Fix MariaDB cache storage initlization,not needed: sample is full
+105,1309,test: redirect logs to t.Log,not needed: sample is full
+106,1297,ci: replace gox with GoReleaser,left out: not merged into master
+107,1409,build: share compilation and pass build info externally,left out: no program code changed
+108,1346,feat: add bytes in snapshot and request events,not needed: sample is full
+109,1390,feat: add vector databases to client compose,left out: no program code changed
+110,1266,feat: add API event recorder interface for billing,not needed: sample is full
+111,1364,refactor: replace juju errors with pkg errors,not needed: sample is full
+112,1247,refactor: rename gorse-cli to gorse-bench,not needed: sample is full
+113,1183,feat: Implement Vector Store Protocol and gRPC Service,not needed: sample is full
+114,1271,fix: remove redundant slice operation in hash sum calculations,not needed: sample is full
+115,1206,feat(storage): add After time filter to GetLatestItems and BatchGetItems,not needed: sample is full
+116,1248,implement gorse-cli,not needed: sample is full
+117,1171,refactor: Update Qdrant vector storage implementation,not needed: sample is full
+118,1246,refactor: migrate embedding storage to BF16 format,not needed: sample is full
+119,1388,feat: use HNSW index for xvec,not needed: sample is full
+120,1231,refactor: move context size check after feedback append,not needed: sample is full
+121,1272,ci: pin Milvus standalone setup script,left out: no program code changed
+122,1360,fix(storage): support hidden vectors across vector stores,not needed: sample is full
+123,1394,Reduce dataset loading memory,not needed: sample is full
+124,1393,Remove ClickHouse data store support,not needed: sample is full
+125,1150,Support start master without config file,not needed: sample is full
+126,1308,feat: use vector store for collaborative filtering,not needed: sample is full
+127,1420,fix(worker): report final recommendation progress before returning,not needed: sample is full
+128,1226,fix(cache): use $top operator for stable MongoDB time series query,not needed: sample is full
+129,1321,feat(cache): expose external backend helpers,not needed: sample is full
+130,1375,perf: limit sparse similarity vectors to 1024 entries,not needed: sample is full
+131,1318,fix: close databases on shutdown,not needed: sample is full
+132,1304,refactor(cli): decouple admin API types,not needed: sample is full
+133,1431,fix(ctr): handle malformed LibFM rows,not needed: sample is full
+134,1146,Support external recommender in RecFlow,not needed: sample is full
+135,1172,Add sqlite-vec support,not needed: sample is full
+136,1429,fix(nn): keep computation graph alive during backward,not needed: sample is full
+137,1416,"feat(qdrant): support API key, TLS and default port",not needed: sample is full
+138,1334,[release-0.5] refactor(cli): decouple admin API types,left out: not merged into master
+139,1386,test: stabilize neural network training,not needed: sample is full
+140,1320,docs: fix contributors image repository,left out: no program code changed
+141,1421,refactor(log): unify events with dynamic zap fields,not needed: sample is full
+142,1242,chore(deps): bump grpc and pgx to resolve 3 reachable CVEs,left out: no program code changed
+143,1336,修复查询不存在的指定类型反馈时发生 panic,not needed: sample is full
+144,1397,Fix TestEmitRequest,left out: no program code changed
+145,1396,Eliminate repeated item scans during dataset loading,not needed: sample is full
+146,1331,fix(ctr): ignore embeddings without index,not needed: sample is full
+147,1428,client: add bulk JSONL import and export APIs,not needed: sample is full
+148,1166,chore: upgrade Go to 1.26,not needed: sample is full
+149,1329,docs: fix README image links,left out: not merged into master
+150,1348,feat(storage): count vectors,not needed: sample is full
+151,1362,feat(vectors): support sparse vectors in Milvus,not needed: sample is full
+152,1296,ci: replace gox with GoReleaser,left out: no program code changed
+153,1159,Add OpenAI configuration environment variables,not needed: sample is full
+154,1303,fix: support loong64 in CLI installer,left out: no program code changed
+155,1315,feat(cli): add PowerShell install script,left out: no program code changed
+156,1284,feat(storage): return scored search items,not needed: sample is full
+157,1285,Skip local blob server for cloud stores,not needed: sample is full
+158,1140,support return recommendation scores by `X-API-Version: 2` header,not needed: sample is full
+159,1262,chore: upgrade GORM and database drivers,not needed: sample is full
+160,1357,feat(master): recycle collaborative filtering artifacts,not needed: sample is full
+161,1176,Benchmark LLM rankers using GAUC,not needed: sample is full
+162,1313,ci: use Redis 8 cluster action,left out: not merged into master
+163,1402,feat: add decision ranker benchmark,not needed: sample is full
+164,1254,refactor: remove duplicate bfloat16 conversion functions from floats package,not needed: sample is full
+165,1343,feat(install): add function to update user PATH with install directory,left out: no program code changed
+166,1422,refactor: remove unused ANN implementation,not needed: sample is full
+167,1157,Fix GetUserFeedback on ClickHouse with HAVING clause,not needed: sample is full
+168,1273,refactor: rename llm benchmark to reranker,not needed: sample is full
+169,1154,Update README.md for clarity and feature enhancements,left out: no program code changed
+170,1378,refactor: replace BF16 with FP16,not needed: sample is full
+171,1433,ci: use the Redis 8.12-compatible cluster fixture,left out: no program code changed
+172,1287,Index item comments in ml-100k config,left out: no program code changed
+173,1280,support full text search on items,not needed: sample is full
+174,1275,Make feedback count thread safe,not needed: sample is full
+175,1237,refactor(ctr): store item embeddings in bf16,not needed: sample is full
+176,1294,fix(master): protect maintenance endpoints with login,left out: not merged into master
+177,1212,Add numerical feature support for factorization machines,not needed: sample is full
+178,1264,feat: add separate access log for RESTful API,not needed: sample is full
+179,1389,perf: materialize AFM inputs per batch,not needed: sample is full
+180,1413,build: keep Go build caches in Docker layers,left out: no program code changed
+181,1391,fix: prepare xvec indexes before recommendation queries,not needed: sample is full
+182,1131,Support edit recommend pipeline via LogicFlow,not needed: sample is full
+183,1311,feat(vectors): add collection optimize hook,not needed: sample is full
+184,1161,Fix failed to verify certificate in Docker images,not needed: sample is full
+185,1252,Reduce memory usage in dataset loading and item cache,not needed: sample is full
+186,1165,"Add Qdrant, Weaviate and Milvus support",not needed: sample is full
+187,1155,Add ml-100k dataset to playground,not needed: sample is full
+188,1372,chore: upgrade xvec,left out: no program code changed
+189,1129,implement LLM benchmark,not needed: sample is full
+190,1232,fix(dataset): implement user-specific locks to prevent concurrent append in AddFeedback,not needed: sample is full
+191,1307,feat: support reload config file,not needed: sample is full
+192,1363,feat(vectors): add batch vector retrieval,not needed: sample is full
+193,1325,feat(data): match any search token [release-0.5],left out: not merged into master
+194,1405,feat: separate FM benchmarks,not needed: sample is full
+195,1347,fix(ctr): support variable AFM feature dimensions,not needed: sample is full
+196,1356,feat: replace SQLite vector store with zvec,not needed: sample is full
+197,1302,feat: add loong64 LASX floats,left out: not merged into master
+198,1349,fix(ctr): support variable AFM feature dimensions,left out: not merged into master
+199,1374,feat: add SIMD float operations,not needed: sample is full
+200,1367,chore: upgrade to Go 1.27,not needed: sample is full
+201,1222,fix: handle mixed numeric types in embedding column,not needed: sample is full
+202,1163,Rename gorse-benchmark tool to gorse-cli,not needed: sample is full
+203,1380,perf: optimize SIMD matrix multiplication with register blocking,not needed: sample is full
+204,1333,fix(ctr): ignore embeddings without index,left out: not merged into master
+205,1330,docs: fix README image links,left out: not merged into master
+206,1265,fix: tolerate Index already exists in Redis Cluster FT.CREATE,not needed: sample is full
+207,1168,Support accelerate factorization machines via XLA,not needed: sample is full
