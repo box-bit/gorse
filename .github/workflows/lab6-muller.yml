@@ -1,0 +1,77 @@
+# Lab #6 (Muller) - smell scan and regression tests for the `server` and `worker` packages.
+# Uses the same linter config as the other Lab 6 workflow, so thresholds are identical.
+name: Lab6 Muller - server and worker
+
+on:
+  push:
+    branches:
+      - lab6-muller
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: golangci-lint (server, worker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      # storage/connect only exists after the refactoring. It is scanned too, so
+      # that findings moved into the new code cannot be hidden.
+      - name: Select scope
+        run: |
+          SCOPE="./server/... ./worker/..."
+          if [ -d storage/connect ]; then SCOPE="$SCOPE ./storage/connect/..."; fi
+          echo "SCOPE=$SCOPE" >> "$GITHUB_ENV"
+      - uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.15.0
+          args: >-
+            --config=.golangci-lab6.yml
+            --issues-exit-code=0
+            --output.text.path=stdout
+            --output.json.path=golangci-lint.json
+            ${{ env.SCOPE }}
+      - name: Write summary
+        run: |
+          {
+            echo "## Lab 6 (Muller) - golangci-lint, scope: $SCOPE"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Total findings: **$(jq '.Issues | length' golangci-lint.json)**"
+            echo
+            echo "| Linter | Location | Message |"
+            echo "|---|---|---|"
+            jq -r '.Issues | sort_by(.Pos.Filename, .Pos.Line)[]
+              | "| \(.FromLinter) | `\(.Pos.Filename):\(.Pos.Line)` | \(.Text | gsub("\\|"; "\\\\|")) |"' golangci-lint.json
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lab6-muller-scan-${{ github.sha }}
+          path: golangci-lint.json
+
+  test:
+    name: go test (server, worker)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+      - name: Run tests
+        run: |
+          set -o pipefail
+          go test -count=1 -timeout 20m -v ./server/... ./worker/... 2>&1 | tee test-output.txt
+      - name: Write summary
+        if: always()
+        run: |
+          {
+            echo "## Lab 6 (Muller) - server and worker tests"
+            echo "- Commit: \`${GITHUB_SHA}\`"
+            echo "- Passed: **$(grep -cE -- '^ *--- PASS' test-output.txt || true)**"
+            echo "- Failed: **$(grep -cE -- '^ *--- FAIL' test-output.txt || true)**"
+            echo "- Skipped: **$(grep -cE -- '^ *--- SKIP' test-output.txt || true)**"
+          } >> "$GITHUB_STEP_SUMMARY"
