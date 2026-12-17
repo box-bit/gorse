@@ -23,7 +23,6 @@ import (
 	"net"
 	"os"
 	"strconv"
-	"strings"
 	"time"
 
 	"github.com/emicklei/go-restful/v3"
@@ -32,8 +31,8 @@ import (
 	"github.com/gorse-io/gorse/common/util"
 	"github.com/gorse-io/gorse/config"
 	"github.com/gorse-io/gorse/protocol"
-	"github.com/gorse-io/gorse/storage"
 	"github.com/gorse-io/gorse/storage/cache"
+	"github.com/gorse-io/gorse/storage/connect"
 	"github.com/gorse-io/gorse/storage/data"
 	"github.com/samber/lo"
 	"go.opentelemetry.io/otel"
@@ -172,17 +171,9 @@ func (s *Server) Sync() {
 
 		// connect to data store
 		if s.dataPath != s.Config.Database.DataStore || s.dataPrefix != s.Config.Database.DataTablePrefix {
-			if strings.HasPrefix(s.Config.Database.DataStore, storage.SQLitePrefix) {
-				log.Logger().Info("connect cache store via master")
-				s.DataClient = data.NewProxyClient(s.conn)
-			} else {
-				log.Logger().Info("connect data store",
-					zap.String("database", log.RedactDBURL(s.Config.Database.DataStore)))
-				dataOpts := s.Config.Database.StorageOptions(s.Config.Database.DataStore)
-				if s.DataClient, err = data.Open(s.Config.Database.DataStore, s.Config.Database.DataTablePrefix, dataOpts...); err != nil {
-					log.Logger().Error("failed to connect data store", zap.Error(err))
-					goto sleep
-				}
+			if s.DataClient, err = connect.DataStore(&s.Config.Database, s.conn); err != nil {
+				log.Logger().Error("failed to connect data store", zap.Error(err))
+				goto sleep
 			}
 			s.dataPath = s.Config.Database.DataStore
 			s.dataPrefix = s.Config.Database.DataTablePrefix
@@ -190,17 +181,9 @@ func (s *Server) Sync() {
 
 		// connect to cache store
 		if s.cachePath != s.Config.Database.CacheStore || s.cachePrefix != s.Config.Database.CacheTablePrefix {
-			if strings.HasPrefix(s.Config.Database.CacheStore, storage.SQLitePrefix) {
-				log.Logger().Info("connect cache store via master")
-				s.CacheClient = cache.NewProxyClient(s.conn)
-			} else {
-				log.Logger().Info("connect cache store",
-					zap.String("database", log.RedactDBURL(s.Config.Database.CacheStore)))
-				cacheOpts := s.Config.Database.StorageOptions(s.Config.Database.CacheStore)
-				if s.CacheClient, err = cache.Open(s.Config.Database.CacheStore, s.Config.Database.CacheTablePrefix, cacheOpts...); err != nil {
-					log.Logger().Error("failed to connect cache store", zap.Error(err))
-					goto sleep
-				}
+			if s.CacheClient, err = connect.CacheStore(&s.Config.Database, s.conn); err != nil {
+				log.Logger().Error("failed to connect cache store", zap.Error(err))
+				goto sleep
 			}
 			s.cachePath = s.Config.Database.CacheStore
 			s.cachePrefix = s.Config.Database.CacheTablePrefix

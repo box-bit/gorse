@@ -36,9 +36,9 @@ import (
 	"github.com/gorse-io/gorse/logics"
 	"github.com/gorse-io/gorse/model/ctr"
 	"github.com/gorse-io/gorse/protocol"
-	"github.com/gorse-io/gorse/storage"
 	"github.com/gorse-io/gorse/storage/blob"
 	"github.com/gorse-io/gorse/storage/cache"
+	"github.com/gorse-io/gorse/storage/connect"
 	"github.com/gorse-io/gorse/storage/data"
 	"github.com/juju/errors"
 	"github.com/lafikl/consistent"
@@ -157,17 +157,9 @@ func (w *Worker) Sync() {
 
 		// connect to data store
 		if w.dataPath != w.Config.Database.DataStore || w.dataPrefix != w.Config.Database.DataTablePrefix {
-			if strings.HasPrefix(w.Config.Database.DataStore, storage.SQLitePrefix) {
-				log.Logger().Info("connect data store via master")
-				w.DataClient = data.NewProxyClient(w.conn)
-			} else {
-				log.Logger().Info("connect data store",
-					zap.String("database", log.RedactDBURL(w.Config.Database.DataStore)))
-				dataOpts := w.Config.Database.StorageOptions(w.Config.Database.DataStore)
-				if w.DataClient, err = data.Open(w.Config.Database.DataStore, w.Config.Database.DataTablePrefix, dataOpts...); err != nil {
-					log.Logger().Error("failed to connect data store", zap.Error(err))
-					goto sleep
-				}
+			if w.DataClient, err = connect.DataStore(&w.Config.Database, w.conn); err != nil {
+				log.Logger().Error("failed to connect data store", zap.Error(err))
+				goto sleep
 			}
 			w.dataPath = w.Config.Database.DataStore
 			w.dataPrefix = w.Config.Database.DataTablePrefix
@@ -175,17 +167,9 @@ func (w *Worker) Sync() {
 
 		// connect to cache store
 		if w.cachePath != w.Config.Database.CacheStore || w.cachePrefix != w.Config.Database.CacheTablePrefix {
-			if strings.HasPrefix(w.Config.Database.CacheStore, storage.SQLitePrefix) {
-				log.Logger().Info("connect cache store via master")
-				w.CacheClient = cache.NewProxyClient(w.conn)
-			} else {
-				log.Logger().Info("connect cache store",
-					zap.String("database", log.RedactDBURL(w.Config.Database.CacheStore)))
-				cacheOpts := w.Config.Database.StorageOptions(w.Config.Database.CacheStore)
-				if w.CacheClient, err = cache.Open(w.Config.Database.CacheStore, w.Config.Database.CacheTablePrefix, cacheOpts...); err != nil {
-					log.Logger().Error("failed to connect cache store", zap.Error(err))
-					goto sleep
-				}
+			if w.CacheClient, err = connect.CacheStore(&w.Config.Database, w.conn); err != nil {
+				log.Logger().Error("failed to connect cache store", zap.Error(err))
+				goto sleep
 			}
 			w.cachePath = w.Config.Database.CacheStore
 			w.cachePrefix = w.Config.Database.CacheTablePrefix
